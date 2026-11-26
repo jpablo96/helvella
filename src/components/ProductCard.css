@@ -15,7 +15,8 @@
 .product-card-image-btn {
   position: relative;
   width: 100%;
-  aspect-ratio: 1;
+  /* Same frame as the gallery cards, so a portrait photo is not cropped to a square. */
+  aspect-ratio: 4 / 5;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -34,7 +35,7 @@
   pointer-events: none;
 }
 
-/* Product photos fill the whole square in every layout; the mat only frames illustrations */
+/* Product photos fill the whole frame in every layout; the mat only frames illustrations */
 .product-card .product-card-image-btn.product-card-image-btn--photo {
   padding: 0;
 }
@@ -43,7 +44,7 @@
   content: none;
 }
 
-/* The photo is pinned to the square instead of being a stretched flex item: WebKit (Safari and
+/* The photo is pinned to the frame instead of being a stretched flex item: WebKit (Safari and
    every browser on iPad) does not resolve height: 100% against a box sized only by aspect-ratio,
    so the photo rendered at its natural height and broke the card. */
 .product-card-image-btn--photo {
@@ -97,10 +98,32 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  /* One line when there is room; otherwise the button wraps under the price, never over it */
+  flex-wrap: wrap;
+  gap: 0.65rem;
   margin-top: 0.6rem;
   padding-top: 0.85rem;
   border-top: 1px solid var(--line);
+}
+
+.product-card-price-block,
+.product-card-btn {
+  flex-shrink: 0;
+}
+
+.product-card-price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.product-card-price-from {
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--text-muted-on-beige);
 }
 
 .product-card-price {
@@ -141,6 +164,7 @@
     padding: clamp(0.65rem, 2.6vw, 0.85rem);
   }
 
+  /* Two columns on a phone are too narrow for the price and the button side by side */
   .browse-grid--grid .product-card-footer {
     flex-direction: column;
     align-items: stretch;

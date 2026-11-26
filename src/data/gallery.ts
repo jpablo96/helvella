@@ -27,6 +27,15 @@ export function galleryCardSrcSet(image: string): string {
 
 export const galleryItems: GalleryItem[] = [
   {
+    id: 'post21',
+    title: 'Macetita de tulipanes y lirios',
+    description:
+      'Macetita con tulipanes amarillos, lirios amarillo y blanco, y florecitas amarillas.',
+    illustration: 'macetita',
+    images: galleryImages('post21', ['post21-1.webp', 'post21-2.webp']),
+    color: '#F0C040',
+  },
+  {
     id: 'post20',
     title: 'Broches de solapa',
     description:
@@ -234,11 +243,11 @@ function pickGalleryItems(ids: readonly string[]): GalleryItem[] {
 }
 
 // How many of the newest posts open the gallery, ahead of the hand-picked ones below.
-const GALLERY_TOP_RECENT = 4
+const GALLERY_TOP_RECENT = 5
 // Recent posts kept out of the top so it doesn't open with three posts of brooches (Broches florales).
 const galleryTopSkipIds = ['post14']
-// Rosas, Hortensia, Girasol, Clivias con Cempasúchil, Macetita de Corazones, Lavanda
-const galleryTopPickIds = ['post1', 'post3', 'post12', 'post7', 'post9', 'post18']
+// Rosas, Hortensia, Clivias con Cempasúchil, Macetita de Corazones, Lavanda
+const galleryTopPickIds = ['post1', 'post3', 'post7', 'post9', 'post18']
 
 /** The posts the gallery shows before "Ver todas las creaciones": the newest ones, then the picks. */
 export const galleryTopItems: GalleryItem[] = [

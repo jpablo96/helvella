@@ -38,7 +38,10 @@ export default function ProductCard({ product }: ProductCardProps) {
         <h3 className="product-card-name">{product.name}</h3>
         {product.note && <p className="product-card-note">{product.note}</p>}
         <div className="product-card-footer">
-          <span className="product-card-price">{getProductPriceLabel(product)}</span>
+          <span className="product-card-price-block">
+            {product.priceFrom && <span className="product-card-price-from">Desde</span>}
+            <span className="product-card-price">{getProductPriceLabel(product)}</span>
+          </span>
           <WhatsAppOrderLink
             productName={product.name}
             variant="order"

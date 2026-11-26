@@ -47,12 +47,12 @@
     overflow: hidden;
   }
 
-  /* Product cards: a square photo above the card text, so the photo is not cropped */
+  /* Product cards: a 4:5 photo, same as the gallery, above the card text, so it is not cropped */
   .home-carousel--mobile .home-carousel__media:has(.product-card) {
     --carousel-card-text: 6.25rem;
-    --carousel-card-width: min(92cqw, calc(100cqh - var(--carousel-card-text)));
+    --carousel-card-width: min(92cqw, calc((100cqh - var(--carousel-card-text)) * 4 / 5));
     --carousel-card-height: min(
-      calc(var(--carousel-card-width) + var(--carousel-card-text)),
+      calc(var(--carousel-card-width) * 5 / 4 + var(--carousel-card-text)),
       100cqh
     );
   }

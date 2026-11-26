@@ -1,15 +1,18 @@
-// Cuts the square product photos of the catalog out of the gallery posts.
+// Cuts the catalog photos out of the gallery posts, in the same 4:5 frame the gallery cards use.
 // Run it again (`npm run catalog:images`) after changing a crop or adding a product photo.
 //
 // Each crop is [product id, gallery photo, centre x, centre y, side], with the centre and side
-// given as fractions of the photo's width and height (side is a fraction of the width).
+// given as fractions of the photo's width and height (side is a fraction of the width). The
+// frame is that wide and 5/4 as tall, kept inside the photo.
 import sharp from 'sharp'
 import { mkdir } from 'fs/promises'
 
 const GALLERY = 'public/gallery'
 const OUT = 'public/catalog'
-// Cards show the photo at about 300 CSS px, so 640 px covers 2x screens.
-const MAX_SIDE = 640
+// Cards show the photo at about 300 CSS px wide, so 640 px covers 2x screens.
+const MAX_WIDTH = 640
+// Same proportion as the gallery cards (aspect-ratio: 4 / 5).
+const FRAME_RATIO = 4 / 5
 
 const crops = [
   // Flores individuales: a single "pick any flower" entry
@@ -21,7 +24,7 @@ const crops = [
   ['maceta-mediana', 'post10/post10-4.webp', 0.5, 0.529, 0.96],
   ['maceta-grande', 'post9/post9.webp', 0.52, 0.57, 0.945],
   // Arreglos
-  ['arreglo-personalizado-macetita', 'post9/post9.webp', 0.52, 0.57, 0.945],
+  ['arreglo-personalizado-macetita', 'post21/post21-1.webp', 0.5, 0.5, 1],
   ['arreglo-personalizado', 'post15/post15-1.webp', 0.5, 0.57, 1],
   ['arreglo-personalizado-florero', 'post7/post7.webp', 0.53, 0.605, 0.9],
   // Animalitos
@@ -50,17 +53,23 @@ await mkdir(OUT, { recursive: true })
 for (const [id, source, cx, cy, sideFraction] of crops) {
   const photo = sharp(`${GALLERY}/${source}`)
   const { width, height } = await photo.metadata()
-  const side = Math.min(Math.round(sideFraction * width), width, height)
-  // Keep the square inside the photo when the centre sits close to an edge.
-  const left = Math.min(Math.max(Math.round(cx * width - side / 2), 0), width - side)
-  const top = Math.min(Math.max(Math.round(cy * height - side / 2), 0), height - side)
+  let cropWidth = Math.min(Math.round(sideFraction * width), width)
+  let cropHeight = Math.round(cropWidth / FRAME_RATIO)
+  // A photo shorter than 4:5 cannot keep that width, so the frame shrinks to fit.
+  if (cropHeight > height) {
+    cropHeight = height
+    cropWidth = Math.round(cropHeight * FRAME_RATIO)
+  }
+  // Keep the frame inside the photo when the centre sits close to an edge.
+  const left = Math.min(Math.max(Math.round(cx * width - cropWidth / 2), 0), width - cropWidth)
+  const top = Math.min(Math.max(Math.round(cy * height - cropHeight / 2), 0), height - cropHeight)
 
   await photo
-    .extract({ left, top, width: side, height: side })
-    .resize({ width: MAX_SIDE, height: MAX_SIDE, withoutEnlargement: true })
+    .extract({ left, top, width: cropWidth, height: cropHeight })
+    .resize({ width: MAX_WIDTH, withoutEnlargement: true })
     .webp({ quality: 82 })
     .toFile(`${OUT}/${id}.webp`)
-  console.log(`${id}.webp  <-  ${source}  (${side}px)`)
+  console.log(`${id}.webp  <-  ${source}  (${cropWidth}x${cropHeight})`)
 }
 
 console.log(`Cropped ${crops.length} catalog photos`)

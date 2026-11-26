@@ -63,10 +63,12 @@ export interface Product {
   subcategory?: FloresEternasSubcategory
   /** Drawn placeholder, shown while the product has no photo (or if the photo fails to load). */
   illustration: IllustrationType
-  /** Square product photo under /catalog, cut from the gallery by scripts/crop-catalog-images.mjs. */
+  /** Product photo under /catalog, 4:5 like the gallery, cut by scripts/crop-catalog-images.mjs. */
   image?: string
-  /** Fixed price as shown, e.g. "₡3.000". Products without one read "Cotizar". */
+  /** Price as shown, e.g. "₡3.000". Products without one read "Cotizar". */
   price?: string
+  /** The price is a starting price. The card shows a small "Desde" above it. */
+  priceFrom?: boolean
   available: boolean
   color: string
 }

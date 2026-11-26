@@ -190,6 +190,12 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
 }
 
+/* Price and "¡Haz tu pedido!" share one line. A column under ~300px lets the price
+   paint over the button, so catalog cards stay at least that wide. */
+.browse-grid--grid:has(.product-card) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+
 .browse-grid--list {
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
@@ -307,13 +313,10 @@
     column-gap: 1.75rem;
   }
 
-  .browse-shell:not(.browse-shell--full) .browse-grid--grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
-  }
-
-  /* Cards under ~250px wide cannot fit the price and the order button on one line */
-  .browse-grid--grid .product-card-footer {
-    flex-wrap: wrap;
+  /* 19rem would leave a portrait iPad with one huge column; two columns fit here, and the
+     footer drops the button under the price when they do not share a line. */
+  .browse-shell:not(.browse-shell--full) .browse-grid--grid:has(.product-card) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   }
 }
 
@@ -358,7 +361,9 @@
     display: block;
   }
 
-  .browse-grid--grid {
+  /* Phones keep two columns for the catalog too; the card footer stacks price over the button. */
+  .browse-grid--grid,
+  .browse-grid--grid:has(.product-card) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(0.65rem, 2.5vw, 1rem);
   }
