@@ -23,6 +23,7 @@ const crops = [
   ['macetita-girasol', 'post10/post10-2.webp', 0.5, 0.449, 0.86],
   ['maceta-mediana', 'post10/post10-4.webp', 0.5, 0.529, 0.96],
   ['maceta-grande', 'post9/post9.webp', 0.52, 0.57, 0.945],
+  ['macetita-animal', 'post22/post22-1.webp', 0.5, 0.57, 0.88],
   // Arreglos
   ['arreglo-personalizado-macetita', 'post21/post21-1.webp', 0.5, 0.5, 1],
   ['arreglo-personalizado', 'post15/post15-1.webp', 0.5, 0.57, 1],

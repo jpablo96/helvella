@@ -92,6 +92,20 @@ export const catalogProducts: Product[] = [
     color: '#E8A0B8',
   },
   {
+    id: 'macetita-animal',
+    name: 'Macetita de animal',
+    description:
+      'Macetita con un animalito y tulipanes, hecha a mano con limpiapipas. Escoge tu animal favorito y lo hacemos para ti.',
+    note: 'Escoge tu animal favorito',
+    subcategory: 'macetitas',
+    illustration: 'osito',
+    image: '/catalog/macetita-animal.webp',
+    price: '₡10.000',
+    priceFrom: true,
+    available: true,
+    color: '#F4B6C8',
+  },
+  {
     id: 'arreglo-mini-ramitos',
     name: 'Mini ramitos',
     description: 'Mini ramito eterno hecho a mano con limpiapipas, ideal para regalar.',

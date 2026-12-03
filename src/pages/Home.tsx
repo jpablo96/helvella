@@ -16,12 +16,19 @@ import { revealDelay } from '../utils/revealDelay'
 import '../styles/browse-layout.css'
 import './Home.css'
 
-// The first three best sellers are fixed; the other two are drawn from the rest of the catalog.
+// The first four best sellers are fixed (the first three products, then the animal pot);
+// the fifth is drawn from the rest of the catalog.
 const FIXED_FEATURED_COUNT = 3
-const RANDOM_FEATURED_COUNT = 2
+const FOURTH_FEATURED_ID = 'macetita-animal'
+const RANDOM_FEATURED_COUNT = 1
 
-const fixedFeatured = products.slice(0, FIXED_FEATURED_COUNT)
-const otherProducts = products.slice(FIXED_FEATURED_COUNT).filter((product) => product.available)
+const fixedFeatured = [
+  ...products.slice(0, FIXED_FEATURED_COUNT),
+  ...products.filter((product) => product.id === FOURTH_FEATURED_ID),
+]
+const otherProducts = products
+  .slice(FIXED_FEATURED_COUNT)
+  .filter((product) => product.available && product.id !== FOURTH_FEATURED_ID)
 
 /** A few of the other products, picked at random without repeats. */
 function pickRandomFeatured() {
