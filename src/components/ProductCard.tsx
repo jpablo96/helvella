@@ -9,9 +9,11 @@ import './ProductCard.css'
 
 interface ProductCardProps {
   product: Product
+  /** Leaves out the short note under the name, e.g. in the home's best sellers. */
+  hideNote?: boolean
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ product, hideNote = false }: ProductCardProps) {
   const imageStyle = flowerColorStyle(product.color)
   const imageClassName = cx(
     'product-card-image-btn flower-backdrop',
@@ -36,7 +38,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       </div>
       <div className="product-card-body">
         <h3 className="product-card-name">{product.name}</h3>
-        {product.note && <p className="product-card-note">{product.note}</p>}
+        {product.note && !hideNote && <p className="product-card-note">{product.note}</p>}
         <div className="product-card-footer">
           <span className="product-card-price-block">
             {product.priceFrom && <span className="product-card-price-from">Desde</span>}

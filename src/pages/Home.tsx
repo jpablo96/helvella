@@ -72,7 +72,7 @@ export default function Home() {
           subtitle="Las creaciones que más eligen nuestros clientes."
           items={featuredProducts}
           getKey={(product) => product.id}
-          renderItem={(product) => <ProductCard product={product} />}
+          renderItem={(product) => <ProductCard product={product} hideNote />}
           cta={{ to: '/catalogo', label: 'Ver catálogo completo' }}
           trackClassName="home-grid--five"
         />

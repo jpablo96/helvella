@@ -24,10 +24,26 @@ const COMPACT_QUERY = '(max-width: 600px)'
 const WIDE_MARGIN = { x: 144, y: 192 }
 const COMPACT_MARGIN = { x: 32, y: 240 }
 
+/**
+ * The viewport as CSS sees it in 100vw / 100dvh. window.innerWidth also counts the scrollbar
+ * gutter the page keeps (scrollbar-gutter: stable), so the photo came out wider than its
+ * dialog and the right arrow was cut off.
+ */
+function getCssViewportSize() {
+  const probe = document.createElement('div')
+  probe.style.cssText =
+    'position:fixed;top:0;left:0;width:100vw;height:100dvh;visibility:hidden;pointer-events:none'
+  document.body.appendChild(probe)
+  const { width, height } = probe.getBoundingClientRect()
+  probe.remove()
+  return { width, height }
+}
+
 function getSlideMaxBounds() {
   const margin = window.matchMedia(COMPACT_QUERY).matches ? COMPACT_MARGIN : WIDE_MARGIN
-  const maxWidth = Math.min(1081, window.innerWidth - margin.x)
-  const maxHeight = Math.min(1351, window.innerHeight - margin.y)
+  const viewport = getCssViewportSize()
+  const maxWidth = Math.min(1081, viewport.width - margin.x)
+  const maxHeight = Math.min(1351, viewport.height - margin.y)
 
   return { maxWidth, maxHeight }
 }
