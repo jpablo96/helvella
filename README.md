@@ -4,12 +4,12 @@ Tienda en español de Costa Rica. React, Vite y HTML estático generado para ini
 
 ## Desarrollo y revisión local
 
-Usar Node 24 y ejecutar `npm ci` al clonar. El servidor de desarrollo se inicia con `npm run dev`. Para ver las 25 creaciones y 54 fotos, incluidas las publicaciones programadas, en HTML de revisión local, ejecutar en orden
+Usar Node 24 y ejecutar `npm ci` al clonar. El servidor de desarrollo se inicia con `npm run dev`. Para revisar localmente la misma versión que se genera para publicar, ejecutar en orden
 
 ```sh
 npm run lint
-npm run build:review
-npm run test:site -- --review
+npm run build
+npm run test:site
 npm run preview
 ```
 
@@ -22,7 +22,7 @@ npm run build
 npm run test:site
 ```
 
-Publicar únicamente el resultado de ese flujo. El calendario está en `scripts/gallery-edition.mjs`. La compilación normal incorpora los elefantitos (post25) desde el 16 de diciembre de 2026 y los dos arreglos de rosas (post24 y post26) desde el 30 de diciembre de 2026, a las 18 h de Costa Rica. Hasta entonces se excluyen las fotos, miniaturas y referencias en HTML, sitemap y datos estructurados. Cada estreno requiere volver a compilar y desplegar. El modo de revisión es solo para uso local. Si el repositorio es público, esperar al estreno antes de subir los archivos pendientes.
+La compilación incluye todos los productos y fotos configurados, independientemente de las fechas de publicación en redes sociales. El comando `npm run build:review` es un alias de `npm run build`. Para actualizar la web hay que desplegar la nueva carpeta `dist`.
 
 La dirección canónica se configura con `VITE_SITE_URL`, sin barra final. El alojamiento debe servir `catalogo.html` en `/catalogo` y los dos HTML anidados en sus rutas sin extensión. Comprobar tanto `/catalogo` como `/catalogo/rosas-eternas` al recargar, y devolver `404.html` con estado 404 en rutas desconocidas.
 

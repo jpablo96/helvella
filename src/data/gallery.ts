@@ -54,8 +54,7 @@ const bunnyRoses: GalleryItem = {
 }
 
 export const galleryItems: GalleryItem[] = [
-  ...(import.meta.env.VITE_SHOW_ROSES === 'true' ? [bunnyRoses, roses] : []),
-  ...(import.meta.env.VITE_SHOW_ELEPHANTS === 'true' ? [elephants] : []),
+  bunnyRoses, roses, elephants,
   {
     id: 'post23',
     title: 'Clivias, cempasúchiles y margaritas',
@@ -282,7 +281,6 @@ function pickGalleryItems(ids: readonly string[]): GalleryItem[] {
 
 // Follow @helvellacr, with the TikTok roses between the bunny and the elephants.
 const orderedPosts = pickGalleryItems([
-  // Scheduled posts appear in review and in builds after their release dates.
   'post26', 'post24', 'post25',
   'post23', 'post22', 'post21', 'post20', 'post19', 'post14',
   'post15', 'post16', 'post17', 'post18', 'post10', 'post9',
@@ -294,8 +292,7 @@ export const galleryOrderedItems = [
 ]
 
 export function getHomeGalleryPreview() {
-  const firstThree = pickGalleryItems(['post25', 'post23', 'post24', 'post15', 'post21']).slice(0, 3)
-  return firstThree.concat(pickGalleryItems(['post3']))
+  return pickGalleryItems(['post25', 'post23', 'post24', 'post3'])
 }
 
 const captions: Record<string, string[]> = {

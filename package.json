@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && node scripts/build.mjs",
-    "build:review": "tsc -b && node scripts/build.mjs --review",
+    "build:review": "npm run build",
     "test:site": "node scripts/test-site.mjs",
     "lint": "oxlint",
     "preview": "node scripts/preview.mjs",

@@ -34,7 +34,7 @@ export const catalogProducts: Product[] = [
       'Arreglo floral eterno en florero, a tu medida. Contanos qué flores y colores querés.',
     subcategory: 'arreglos',
     illustration: 'arreglo',
-    image: '/catalog/arreglo-personalizado-florero-clivias.webp',
+    image: '/gallery-thumbs/post26/post26-1.webp',
     ...customArrangementPrice,
     available: true,
     color: '#E68717',
