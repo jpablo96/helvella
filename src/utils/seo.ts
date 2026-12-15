@@ -1,6 +1,6 @@
 import { SOCIAL_URLS, WHATSAPP_NUMBER, formatPhoneNumber } from '../data/contact'
 import { FAQ } from '../data/faq'
-import { galleryAlt, galleryItems } from '../data/gallery'
+import { galleryAlt, galleryOrderedItems } from '../data/gallery'
 import { parsePrice } from '../data/productDisplay'
 import { productById } from '../data/products'
 import { PAGES, SEO_KEYWORDS, type PageKey, type PageSeo } from '../data/seo'
@@ -93,7 +93,7 @@ function buildImageGallery(url: string): Record<string, unknown> {
     '@id': `${url}#galeria`,
     name: 'Galería de flores eternas',
     url,
-    image: galleryItems.flatMap((item) =>
+    image: galleryOrderedItems.flatMap((item) =>
       item.images.map((image, index) => ({
         '@type': 'ImageObject',
         contentUrl: absoluteUrl(image),

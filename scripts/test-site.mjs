@@ -22,7 +22,7 @@ for (const [id, visible, total] of [['post24', showRoses, 2], ['post25', showEle
   for (const dir of ['gallery', 'gallery-thumbs']) assert.equal(existsSync('dist/' + dir + '/' + id), visible)
   const files = images.filter(file => file.startsWith('/gallery/' + id + '/'))
   assert.deepEqual(files, Array.from({ length: visible ? total : 0 }, (_, i) => '/gallery/' + id + '/' + id + '-' + (i + 1) + '.webp'))
-  assert.equal(read('index.html').includes('/galeria#' + id), visible)
+  assert.equal(read('index.html').includes('/galeria#' + id), visible && id !== 'post26')
 }
 assert.equal(new Set(urls.map(url => url.pathname)).size, 7)
 assert.equal(images.length, count)
@@ -78,7 +78,16 @@ for (const url of urls) {
     assert.match(html, /dates=20270207%2F20270208/)
   }
   if (path === '/galeria') {
-    assert.equal(html.match(/class="gallery-card browse-card"/g)?.length, creations)
+    const cards = Array.from(html.matchAll(/class="gallery-card browse-card" id="(post\d+)"/g), match => match[1])
+    assert.equal(cards.length, creations)
+    assert.equal(new Set(cards).size, creations)
+    const expectedOrder = [
+      ...(showRoses ? [26, 24] : []),
+      ...(showElephants ? [25] : []),
+      23, 22, 21, 20, 19, 14, 15, 16, 17, 18, 10, 9, 8, 6, 4, 3, 2, 1,
+    ]
+    assert.deepEqual(cards.slice(0, expectedOrder.length), expectedOrder.map(id => 'post' + id))
+    assert.deepEqual([...new Set(images.map(path => path.split('/')[2]))], cards)
     const gallery = ld.find(item => item['@type'] === 'ImageGallery')
     assert.equal(gallery.image.length, count)
     assert.deepEqual(gallery.image.map(photo => new URL(photo.contentUrl).pathname), images)
@@ -94,8 +103,14 @@ for (const url of urls) {
   }
   if (path === '/' || path === '/catalogo') {
     const arrangements = [...html.matchAll(/<article[^>]*data-item="(arreglo-personalizado[^"]*)"[^>]*>.*?<\/article>/gs)]
-    assert.equal(arrangements.length, path === '/' ? 1 : 3)
-    assert.equal(arrangements[0][1], 'arreglo-personalizado-macetita')
+    assert.equal(arrangements.length, path === '/' ? 1 + Number(showRoses) : 3)
+    const cards = [...html.matchAll(/<article class="product-card browse-card" data-item="([^"]+)".*?<\/article>/gs)]
+    assert.deepEqual(cards.slice(0, 4).map(match => match[1]), [
+      ...(showRoses ? ['arreglo-personalizado-florero', 'arreglo-personalizado-macetita'] : ['arreglo-personalizado-macetita', 'broche-loto-rosa']),
+      'macetita-animal', 'macetita-pequena',
+    ])
+    if (showRoses) assert.ok(cards[0][0].includes('/gallery-thumbs/post26/post26-1.webp'))
+    assert.match(cards[3][0], /₡5\.000/)
     for (const [card] of arrangements) assert.match(card, /Desde<\/span>\s*<span class="product-card-price">₡15\.000</)
     const animal = html.match(/<article[^>]*data-item="macetita-animal"[^>]*>.*?<\/article>/s)?.[0]
     assert.ok(animal, path)
@@ -103,6 +118,10 @@ for (const url of urls) {
     assert.doesNotMatch(animal, /Desde|₡10\.000/)
   }
   if (path === '/') {
+    const preview = Array.from(html.matchAll(/class="gallery-card browse-card" id="(post\d+)"/g), match => match[1])
+    assert.equal(preview.length, 4)
+    assert.equal(preview.at(-1), 'post3')
+    if (showRoses) assert.deepEqual(preview, ['post25', 'post23', 'post24', 'post3'])
     const upcoming = html.match(/<section class="studio-block container upcoming".*?<\/section>/s)?.[0]
     assert.ok(upcoming)
     assert.ok(html.indexOf('data-section="inspiracion"') < html.indexOf(upcoming))
@@ -117,14 +136,25 @@ for (const url of urls) {
   }
   if (path === '/catalogo') {
     const entries = html.match(/<article\b.*?<\/article>/gs)
-    assert.equal(entries.length, 25)
+    assert.equal(entries.length, 25 + Number(showElephants))
     for (const card of entries) assert.match(card, /aria-label="Agregar al carrito,/)
     assert.match(html, /aria-label="Ver carrito, 0 artículos"/)
-    assert.match(html, /aria-label="Todos, 25 productos"/)
+    assert.ok(html.includes('aria-label="Todos, ' + entries.length + ' productos"'))
+    assert.ok(html.includes(showElephants ? 'aria-label="Animalitos, 2 productos"' : 'aria-label="Animalitos, 1 producto"'))
+    const elephants = entries.find(card => card.includes('data-item="elefantitos"'))
+    assert.equal(Boolean(elephants), showElephants)
+    if (showElephants) {
+      assert.ok(elephants.includes('/gallery-thumbs/post25/post25-1.webp'))
+      assert.match(elephants, />Elige tu animal favorito</)
+      assert.match(elephants, />₡1\.500</)
+      assert.doesNotMatch(elephants, /Desde/)
+    }
     assert.match(html, /aria-label="Arreglos, 3 productos"/)
-    assert.match(html, /catalog\/arreglo-personalizado-florero-clivias\.webp/)
-    assert.match(entries[0], /₡5.000/)
-    assert.match(entries[2], /₡3.000/)
+    const vase = entries.find(card => card.includes('data-item="arreglo-personalizado-florero"'))
+    const vasePhoto = showRoses ? '/gallery-thumbs/post26/post26-1.webp' : '/catalog/arreglo-personalizado-florero-clivias.webp'
+    assert.ok(vase?.includes('src="' + vasePhoto + '"'))
+    const brooch = entries.find(card => card.includes('data-item="broche-loto-rosa"'))
+    assert.match(brooch, /₡3\.000/)
     assert.doesNotMatch(html, /arreglo-mini-ramitos|Mini ramitos/i)
   }
   for (const [, link] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
@@ -139,6 +169,9 @@ for (const path of images) {
 }
 assert.ok(existsSync('dist/gallery/post18/post18.webm'))
 
+const elephantsOrder = orderSummary(cartLines(catalogProducts, { elefantitos: 2 }), '')
+assert.equal(elephantsOrder.label, '₡3.000')
+assert.match(elephantsOrder.message, /2 × Animalitos — ₡3\.000/)
 const mixed = cartLines(catalogProducts, {
   'macetita-animal': 2, 'arreglo-personalizado': 1, 'flor-individual': 1,
   'maceta-grande': -1, 'broche-loto-rosa': 1.2, unknown: 3,

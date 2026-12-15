@@ -280,11 +280,22 @@ function pickGalleryItems(ids: readonly string[]): GalleryItem[] {
   })
 }
 
-const highlights = pickGalleryItems(['post26', 'post25', 'post24', 'post23', 'post22', 'post15', 'post21', 'post3', 'post20', 'post18'])
-export const galleryOrderedItems = [...highlights, ...galleryItems.filter((item) => !highlights.includes(item))]
+// Follow @helvellacr, with the TikTok roses between the bunny and the elephants.
+const orderedPosts = pickGalleryItems([
+  // Scheduled posts appear in review and in builds after their release dates.
+  'post26', 'post24', 'post25',
+  'post23', 'post22', 'post21', 'post20', 'post19', 'post14',
+  'post15', 'post16', 'post17', 'post18', 'post10', 'post9',
+  'post8', 'post6', 'post4', 'post3', 'post2', 'post1',
+])
+export const galleryOrderedItems = [
+  ...orderedPosts,
+  ...galleryItems.filter((item) => !orderedPosts.includes(item)),
+]
 
 export function getHomeGalleryPreview() {
-  return pickGalleryItems(['post26', 'post25', 'post23', 'post24', 'post3', 'post15', 'post21']).slice(0, 4)
+  const firstThree = pickGalleryItems(['post25', 'post23', 'post24', 'post15', 'post21']).slice(0, 3)
+  return firstThree.concat(pickGalleryItems(['post3']))
 }
 
 const captions: Record<string, string[]> = {

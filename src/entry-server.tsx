@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import { AppRoutes } from './App'
-import { galleryAlt, galleryItems } from './data/gallery'
+import { galleryAlt, galleryOrderedItems } from './data/gallery'
 import { PAGES, type PageKey } from './data/seo'
 import { SITE_URL } from './data/site'
 import { buildPageHead, renderPageHead } from './utils/seo'
@@ -28,7 +28,7 @@ export function renderPages(): PrerenderedPage[] {
       indexable: page.indexable,
       images:
         key === 'gallery'
-          ? galleryItems.flatMap((item) =>
+          ? galleryOrderedItems.flatMap((item) =>
               item.images.map((image, index) => ({ url: `${SITE_URL}${image}`, title: galleryAlt(item, index) })),
             )
           : [],

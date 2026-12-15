@@ -1,5 +1,15 @@
 import type { Product } from './types'
-import { catalogProducts } from './catalogProducts'
+import { catalogProducts as allProducts } from './catalogProducts'
+
+const showRoses = import.meta.env.VITE_SHOW_ROSES === 'true'
+
+// Only use gallery thumbnails included in this build.
+const catalogProducts = allProducts
+  .filter((product) => product.id !== 'elefantitos' || import.meta.env.VITE_SHOW_ELEPHANTS === 'true')
+  .map((product) => product.id === 'arreglo-personalizado-florero' && showRoses
+    ? { ...product, image: '/gallery-thumbs/post26/post26-1.webp' }
+    : product,
+  )
 
 export function productById(id: string) {
   const product = catalogProducts.find((item) => item.id === id)
@@ -8,8 +18,13 @@ export function productById(id: string) {
 }
 
 export const selection = [
-  'macetita-pequena', 'arreglo-personalizado-macetita', 'broche-loto-rosa', 'macetita-animal',
-].map(productById).filter((item) => item.available)
+  showRoses ? 'arreglo-personalizado-florero' : 'broche-loto-rosa',
+  'arreglo-personalizado-macetita',
+  'macetita-animal',
+  'macetita-pequena',
+].map(productById)
+  .filter((item) => item.available)
+  .sort((a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }))
 
 export const products: Product[] = [
   ...selection,

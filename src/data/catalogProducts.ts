@@ -123,6 +123,18 @@ export const catalogProducts: Product[] = [
     color: '#F5C6D0',
   },
   {
+    id: 'elefantitos',
+    name: 'Animalitos',
+    description: 'Animalitos de limpiapipas hechos a mano. Elige tu animal favorito.',
+    note: 'Elige tu animal favorito',
+    subcategory: 'animalitos',
+    illustration: 'elefante',
+    image: '/gallery-thumbs/post25/post25-1.webp',
+    price: '₡1.500',
+    available: true,
+    color: '#70B8DC',
+  },
+  {
     id: 'broche-azucenas-rosas',
     name: 'Broche de azucenas rosas',
     description: 'Broche de solapa hecho a mano con limpiapipas: azucenas rosas.',
