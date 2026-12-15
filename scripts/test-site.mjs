@@ -58,6 +58,9 @@ for (const url of urls) {
     assert.ok(html.includes('og-' + (product ? 'lotus' : 'roses') + '.jpg'))
   }
   assert.ok(html.includes('href="/calendario"'), path)
+  const footer = html.match(/<footer\b.*?<\/footer>/s)?.[0]
+  assert.match(footer, /href="https:\/\/www\.tiktok\.com\/@helvellacr"[^>]*aria-label="TikTok"/)
+  assert.ok(ld.some(entry => entry.sameAs?.includes('https://www.tiktok.com/@helvellacr')))
   if (path === '/calendario') {
     const dates = [...html.matchAll(/<time dateTime="(2027-\d\d-\d\d)"/gi)].map(match => match[1])
     assert.equal(new Set(dates).size, 18)

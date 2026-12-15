@@ -1,13 +1,14 @@
 export const WHATSAPP_NUMBER = '50686583661'
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`
 export const INSTAGRAM_URL = 'https://www.instagram.com/helvellacr/'
+export const TIKTOK_URL = 'https://www.tiktok.com/@helvellacr'
 export const FACEBOOK_URL = 'https://www.facebook.com/people/Helvella/61592449117423/'
 
 export const ORDER_CTA_LABEL = 'Pedí por WhatsApp'
 export const CUSTOM_ORDER_CTA_LABEL = 'Pedí el tuyo'
 export const NATIONWIDE_SHIPPING_NOTE = 'Envíos a todo el país.'
 
-export const SOCIAL_URLS = [INSTAGRAM_URL, FACEBOOK_URL] as const
+export const SOCIAL_URLS = [INSTAGRAM_URL, FACEBOOK_URL, TIKTOK_URL] as const
 
 export function getWhatsAppOrderUrl(productName?: string): string {
   const message = productName

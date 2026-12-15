@@ -13,7 +13,7 @@ interface GalleryCardProps {
 // Width the card photo is shown at. Browsers that support `auto` measure the lazy image
 // themselves; the rest use the estimate: the home preview is full width on phones, the gallery
 // grid has two columns there, and both are about a quarter of the page on larger screens.
-const PREVIEW_SIZES = 'auto, (max-width: 768px) 50vw, 25vw'
+const PREVIEW_SIZES = 'auto, (max-width: 768px) min(100vw, 24rem), (max-width: 950px) 50vw, 25vw'
 const GRID_SIZES = 'auto, (max-width: 768px) 50vw, 25vw'
 
 export default function GalleryCard({ item, onOpen, preview = false }: GalleryCardProps) {

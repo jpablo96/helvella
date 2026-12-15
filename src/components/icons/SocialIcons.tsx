@@ -13,3 +13,11 @@ export function FacebookIcon() {
     </svg>
   )
 }
+
+export function TikTokIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M13 1h3.8A5.7 5.7 0 0 0 22.5 6.7v3.85a9.48 9.48 0 0 1-5.7-1.9v7.45a7.1 7.1 0 1 1-7.1-7.1c.42 0 .85.04 1.26.11v3.99a3.2 3.2 0 0 0-1.26-.26 3.26 3.26 0 1 0 3.3 3.26Z" />
+    </svg>
+  )
+}

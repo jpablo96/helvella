@@ -146,3 +146,7 @@
     margin-bottom: 0.75rem;
   }
 }
+
+@media (max-width: 360px) {
+  .footer-social .social-links { gap: .35rem; }
+}
