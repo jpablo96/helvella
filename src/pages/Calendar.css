@@ -1,0 +1,193 @@
+.dates {
+  --dates-ink: var(--color-ciruela-dark);
+  --dates-copy: #604555;
+  max-width: 1280px;
+  padding-block: clamp(2rem, 4vw, 3.6rem) 4rem;
+  color: var(--dates-ink);
+}
+.dates-intro, .dates-saved {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.dates-intro { margin-bottom: 2rem; flex-wrap: wrap; }
+.dates-intro .studio-label { margin-bottom: .6rem; }
+.dates h1 { font-size: clamp(2.55rem, 5vw, 4.7rem); letter-spacing: -.036em; }
+.dates h2 { font-size: clamp(2rem, 3vw, 3rem); letter-spacing: -.025em; }
+.dates p { color: var(--dates-copy); margin-top: .65rem; line-height: 1.55; }
+.dates-add, .dates-order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  border: 1px solid var(--line-strong);
+  min-height: 46px;
+  padding: .6rem 1.1rem;
+  border-radius: 6px;
+  font-size: .93rem;
+  font-weight: 600;
+}
+.dates-add span { font-size: 1.35rem; line-height: 1; }
+.dates-add:hover { background: var(--color-cream); border-color: currentColor; }
+.dates-panel {
+  display: grid;
+  grid-template-columns: minmax(325px, 38%) 1fr;
+  border-block: 1px solid var(--line-strong);
+  padding-block: clamp(1.25rem, 2.5vw, 2.2rem);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.dates-month { min-width: 0; }
+.dates-controls, .dates-choices button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dates-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-auto-rows: clamp(39px, 3.45vw, 47px);
+  place-items: center;
+  margin: .8rem 0 1rem;
+  color: var(--dates-copy);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.dates-weekday { font-size: .7rem; color: #815525; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+.dates-grid button, .dates-choices span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eddbe2;
+  color: var(--dates-ink);
+  font-size: inherit;
+  font-weight: 600;
+}
+.dates-grid button { width: min(100%, 40px); aspect-ratio: 1; }
+.dates-grid button:hover, .dates-grid button[aria-pressed=true], .dates-choices button[aria-pressed=true] span {
+  background: var(--color-ciruela);
+  color: var(--color-cream);
+}
+.dates-choices { border-top: 1px solid var(--line-strong); padding-top: .65rem; }
+.dates-choices button {
+  justify-content: flex-start;
+  gap: .75rem;
+  text-align: left;
+  width: 100%;
+  min-height: 42px;
+  font-size: .95rem;
+}
+.dates-choices span { width: 28px; height: 28px; flex-shrink: 0; font-size: .8rem; }
+.dates-choices button[aria-pressed=true] { font-weight: 600; }
+.dates-idea {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) 1fr;
+  gap: clamp(1.2rem, 2.4vw, 2.4rem);
+  align-items: center;
+  min-width: 0;
+}
+.dates-photo img { width: 100%; height: auto; border-radius: 45% 45% 6px 6px / 36% 36% 6px 6px; }
+.dates-idea time, .dates-year time { color: #805021; font-size: .9rem; font-weight: 600; }
+.dates-idea time { letter-spacing: .12em; text-transform: uppercase; font-size: .75rem; }
+.dates-idea h2 { margin-top: .6rem; line-height: 1.02; }
+.dates-idea p { font-size: .98rem; margin-block: 1rem 1.35rem; }
+.dates-order { background: var(--dates-ink); color: var(--color-cream); padding-inline: .82rem; font-size: .875rem; }
+.dates-order:hover, .dates-personal .btn:hover { background: var(--color-ciruela-light); }
+.dates-idea .studio-link { display: flex; width: fit-content; margin-top: .9rem; font-size: .87rem; }
+.dates-personal {
+  display: grid;
+  grid-template-columns: 1fr minmax(560px, 1.65fr);
+  gap: 2rem;
+  padding: clamp(1.2rem, 3vw, 2.65rem);
+  margin-block: 2.6rem 3.6rem;
+  align-items: center;
+  background: var(--color-cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.dates-personal h2 { font-size: clamp(1.9rem, 3vw, 2.65rem); }
+.dates-personal p { font-size: .96rem; }
+.dates-personal form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8.5rem 4rem auto;
+  gap: .7rem;
+  align-items: end;
+}
+.dates-personal label { font-size: .84rem; font-weight: 600; min-width: 0; }
+.dates-personal select {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  color: var(--dates-ink);
+  background: #fffdf9;
+  border-radius: 5px;
+  font: 400 1rem var(--font-body);
+  height: 46px;
+  margin-top: .3rem;
+  padding-inline: .45rem;
+}
+.dates-personal .btn { min-height: 46px; padding: .8rem 1rem; border-radius: 6px; background: var(--dates-ink); color: var(--color-cream); }
+.dates-personal small { display: block; margin-top: .8rem; font-size: .8rem; color: var(--dates-copy); }
+.dates-personal [role=status]:not(:empty) { font-size: .9rem; margin-block: .7rem; }
+.dates-saved { border-top: 1px solid var(--line); }
+.dates-saved button { text-align: left; font-size: .9rem; padding-block: .6rem; min-height: 44px; }
+.dates-saved button:last-child { text-decoration: underline; font-size: .82rem; }
+.dates-year ol { list-style: none; columns: 2; column-gap: 4rem; margin-block: 1.6rem; }
+.dates-year li { break-inside: avoid; border-top: 1px solid var(--line-strong); }
+.dates-year button {
+  display: grid;
+  grid-template-columns: 8.6rem 1fr 1.25rem;
+  width: 100%;
+  align-items: center;
+  gap: .8rem;
+  text-align: left;
+  padding-block: 1.1rem;
+  font: 600 clamp(1.28rem, 1.8vw, 1.6rem)/1.15 var(--font-heading);
+}
+.dates-year time { font-family: var(--font-body); line-height: 1.4; }
+.dates-year button:hover span:first-of-type, .dates-saved button:hover, .dates-choices button:hover { text-decoration: underline; text-underline-offset: .22em; }
+.dates-year button span:last-child { font: 1rem var(--font-body); }
+@media (max-width: 1020px) {
+  .dates-panel { grid-template-columns: minmax(300px, 40%) 1fr; }
+  .dates-idea { grid-template-columns: minmax(0, 40%) 1fr; }
+  .dates-personal { grid-template-columns: 1fr; gap: 1.25rem; }
+  .dates-year ol { column-gap: 2rem; }
+  .dates-year button { grid-template-columns: 6rem 1fr 1rem; }
+}
+@media (max-width: 850px) {
+  .dates-panel { grid-template-columns: 1fr; }
+  .dates-month { width: min(100%, 32rem); margin: auto; }
+  .dates-idea { border-top: 1px solid var(--line-strong); padding-top: 1.6rem; grid-template-columns: minmax(0, 36%) 1fr; }
+  .dates-year ol { columns: 1; }
+  .dates-year button { grid-template-columns: 8.5rem 1fr 1rem; }
+}
+@media (max-width: 675px) {
+  .dates-intro { margin-bottom: 1.3rem; }
+  .dates-idea { grid-template-columns: 1fr; gap: 1rem; }
+  .dates-idea > div { min-width: 0; }
+  .dates-idea .dates-order { width: 100%; }
+  .dates-photo { width: min(55%, 14rem); justify-self: center; }
+  .dates-personal { margin-block: 1.8rem 2.4rem; }
+  .dates-personal form { grid-template-columns: 1fr 5rem; }
+  .dates-personal label:first-child, .dates-personal .btn { grid-column: 1 / -1; }
+  .dates-year button { grid-template-columns: 6rem 1fr 1rem; gap: .5rem; }
+  .dates h1 { text-wrap: initial; }
+}
+
+.dates-google { margin-top: 1.2rem; border-top: 1px solid var(--line-strong); padding-top: 1rem; }
+.dates-export, .dates-plan { display: flex; width: fit-content; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 600; min-height: 38px; }
+.dates-plan { font-size: .84rem; font-weight: 500; }
+.dates-export:hover, .dates-plan:hover, .dates-saved a { text-decoration: underline; text-underline-offset: .24em; }
+.dates-google small { display: block; font-size: .79rem; line-height: 1.45; margin-top: .3rem; color: var(--dates-copy); }
+.dates-saved a { font-size: .82rem; margin-left: auto; flex-shrink: 0; padding-block: .6rem; }
+.dates-popular { font: 600 .72rem/1.25 var(--font-body); color: #825423; letter-spacing: .03em; }
+.dates-idea .dates-popular { display: block; margin-top: .5rem; }
+.dates-year .dates-popular { display: inline-block; margin-left: .6rem; vertical-align: middle; }
+@media (max-width: 675px) {
+  .dates-saved { flex-wrap: wrap; gap: 0 .75rem; }
+  .dates-saved button:first-child { flex-basis: 100%; }
+  .dates-saved a { margin-left: 0; }
+  .dates-year .dates-popular { display: block; margin: .2rem 0 0; }
+  .dates-export, .dates-plan { min-height: 44px; }
+}

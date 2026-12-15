@@ -21,6 +21,7 @@
   grid-row: 1;
   min-width: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 1rem;
@@ -373,4 +374,25 @@
   display: flex;
   justify-content: center;
   margin-top: 2.5rem;
+}
+.collection-head { padding-block: clamp(1.5rem,3.2vw,3.25rem) 1.6rem; text-align: center; }
+.collection-head h1 { font-size: clamp(2.1rem,4.5vw,4.2rem); letter-spacing: -.035em; }
+.collection-head p { margin: .65rem auto 0; color: #614357; font-size: 1rem; }
+.collection-head a { margin-top: .55rem; }
+.collection-list { padding-bottom: 4rem; }
+.collection-list .browse-grid--grid:has(.product-card) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+@media (max-width: 1350px) {
+  .collection-list .browse-grid--grid:has(.product-card) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 1060px) {
+  .collection-list .browse-grid--grid:has(.product-card) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 768px) {
+  .collection-head p { font-size: .92rem; line-height: 1.45; }
+  .collection-head { padding-block: 1.45rem 1.1rem; }
+  .collection-list .browse-shell { gap: 1rem; }
+}
+@media (max-width: 335px) {
+  .collection-list .browse-grid--grid:has(.product-card), .studio-grid { grid-template-columns: 100%; }
+  .browse-toolbar { flex-wrap: wrap; }
 }

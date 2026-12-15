@@ -1,32 +1,29 @@
-import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { useScrollToTop } from '../hooks/useScrollToTop'
-import { cx } from '../utils/cx'
+import { useShopEvents } from '../hooks/useShopEvents'
 import Footer from './Footer'
+import Cart from './Cart'
+import { CartContext, useCartState } from '../hooks/useCart'
 import Navbar from './Navbar'
 import WhatsAppButton from './WhatsAppButton'
 import './Layout.css'
 
 export default function Layout() {
+  const cart = useCartState()
   const { pathname } = useLocation()
-  // Home is a full-height snap scroller that renders its own footer in the last panel.
-  const isHome = pathname === '/'
-
   useScrollToTop()
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('is-home', isHome)
-    return () => document.documentElement.classList.remove('is-home')
-  }, [isHome])
-
+  useShopEvents(pathname)
   return (
-    <div className={cx('layout', isHome && 'layout--home')}>
-      <Navbar />
-      <main className="main-content">
-        <Outlet />
-      </main>
-      {!isHome && <Footer />}
-      <WhatsAppButton />
-    </div>
+    <CartContext.Provider value={cart}>
+      <div className="layout">
+        <Navbar />
+        <main className="main-content">
+          <Outlet />
+        </main>
+        <Footer />
+        {pathname === '/nosotros' && <WhatsAppButton />}
+      </div>
+      <Cart />
+    </CartContext.Provider>
   )
 }

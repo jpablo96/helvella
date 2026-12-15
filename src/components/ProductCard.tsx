@@ -1,10 +1,12 @@
+import { Link } from 'react-router-dom'
+import { PAGES } from '../data/seo'
 import type { Product } from '../data/catalog'
 import { getProductPriceLabel } from '../data/productDisplay'
 import { flowerColorStyle } from '../utils/flowerColorStyle'
 import { cx } from '../utils/cx'
 import GalleryImage from './GalleryImage'
 import ProductIllustration from './illustrations/ProductIllustration'
-import WhatsAppOrderLink from './WhatsAppOrderLink'
+import { CartQuantity } from './Cart'
 import './ProductCard.css'
 
 interface ProductCardProps {
@@ -31,25 +33,27 @@ export default function ProductCard({ product, hideNote = false }: ProductCardPr
     <ProductIllustration type={product.illustration} color={product.color} variant="card" />
   )
 
+  const detail = product.id === 'broche-loto-rosa' ? PAGES.lotus.path : undefined
   return (
-    <article className="product-card browse-card">
+    <article className="product-card browse-card" data-item={product.id}>
       <div className={imageClassName} style={imageStyle}>
-        {illustration}
+        {detail ? <Link className="product-detail-photo" to={detail}>{illustration}</Link> : illustration}
       </div>
       <div className="product-card-body">
-        <h3 className="product-card-name">{product.name}</h3>
+        <h3 className="product-card-name">
+          {detail ? <Link to={detail}>{product.name} →</Link> : product.name}
+        </h3>
         {product.note && !hideNote && <p className="product-card-note">{product.note}</p>}
         <div className="product-card-footer">
-          <span className="product-card-price-block">
-            {product.priceFrom && <span className="product-card-price-from">Desde</span>}
-            <span className="product-card-price">{getProductPriceLabel(product)}</span>
-          </span>
-          <WhatsAppOrderLink
-            productName={product.name}
-            variant="order"
-            iconSize={14}
-            className="product-card-btn"
-          />
+          {product.available ? (
+            <>
+              <span className="product-card-price-block">
+                {product.priceFrom && <span className="product-card-price-from">Desde</span>}
+                <span className="product-card-price">{getProductPriceLabel(product)}</span>
+              </span>
+              <CartQuantity product={product} />
+            </>
+          ) : <span>Próximamente</span>}
         </div>
       </div>
     </article>

@@ -5,14 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/prerender.mjs",
+    "build": "tsc -b && node scripts/build.mjs",
+    "build:review": "tsc -b && node scripts/build.mjs --review",
+    "test:site": "node scripts/test-site.mjs",
     "lint": "oxlint",
-    "preview": "vite preview",
+    "preview": "node scripts/preview.mjs",
     "seo:images": "node scripts/generate-seo-images.mjs",
     "catalog:images": "node scripts/crop-catalog-images.mjs",
     "gallery:thumbs": "node scripts/generate-gallery-thumbs.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^5.3.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.2"

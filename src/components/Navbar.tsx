@@ -1,10 +1,14 @@
 import { useCallback, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { navLinks } from '../data/navigation'
+import { useKeydown } from '../hooks/useKeydown'
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock'
 import { useCloseOnDesktopResize } from '../hooks/useCloseOnDesktopResize'
-import { useNavbarTheme } from '../hooks/useNavbarTheme'
+import { getWhatsAppOrderUrl } from '../data/contact'
+import ExternalLink from './ExternalLink'
+import WhatsAppIcon from './icons/WhatsAppIcon'
 import { cx } from '../utils/cx'
+import { CartButton } from './Cart'
 import BrandLogo from './BrandLogo'
 import './Navbar.css'
 
@@ -29,15 +33,15 @@ function NavLinks({ linkClassName, onNavigate }: NavLinksProps) {
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const theme = useNavbarTheme()
   const closeMenu = useCallback(() => setMenuOpen(false), [])
 
+  useKeydown({ Escape: closeMenu }, menuOpen)
   useBodyScrollLock(menuOpen)
   useCloseOnDesktopResize(menuOpen, closeMenu)
 
   return (
     <>
-      <header className={cx('navbar', `navbar--${theme}`)}>
+      <header className="navbar">
         <div className="container navbar-inner">
           <BrandLogo
             className="navbar-logo"
@@ -50,6 +54,10 @@ export default function Navbar() {
           </nav>
 
           <div className="navbar-actions">
+            <ExternalLink href={getWhatsAppOrderUrl()} className="nav-order" data-section="menu">
+              <WhatsAppIcon size={18} /> WhatsApp
+            </ExternalLink>
+            <CartButton onOpen={closeMenu} />
             <button
               type="button"
               className={cx('navbar-toggle', menuOpen && 'open')}
@@ -74,7 +82,7 @@ export default function Navbar() {
 
       <nav
         id="mobile-nav"
-        className={cx('navbar-mobile', `navbar-mobile--${theme}`, menuOpen && 'open')}
+        className={cx('navbar-mobile', menuOpen && 'open')}
         aria-label="Navegación móvil"
         aria-hidden={!menuOpen}
         inert={!menuOpen}

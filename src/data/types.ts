@@ -12,6 +12,8 @@ export type IllustrationType =
   | 'tulipan'
   | 'margarita'
   | 'ramo'
+  | 'broche'
+  | 'macetita-animal'
   | 'macetita'
   | 'centro-mesa'
   | 'arreglo'

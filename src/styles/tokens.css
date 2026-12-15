@@ -15,8 +15,8 @@
   --color-ink-rgb: 47, 15, 40;
   --color-gold-rgb: 156, 113, 54;
   --color-gold-soft-rgb: 226, 195, 145;
-  --color-whatsapp: #1f9d57;
-  --color-whatsapp-bright: #22b463;
+  --color-whatsapp: #157243;
+  --color-whatsapp-bright: #12633a;
 
   /* Semantic */
   --color-page-bg: var(--color-ivory);
@@ -34,7 +34,7 @@
   /* Accent (gold): hairlines, ornaments and italic emphasis. Re-themed on ciruela surfaces. */
   --accent: var(--color-gold);
   --accent-line: rgba(var(--color-gold-rgb), 0.55);
-  --eyebrow-color: var(--text-subtle-on-beige);
+  --eyebrow-color: #814265;
 
   /* Type */
   --font-heading: 'Cormorant Garamond', Georgia, serif;

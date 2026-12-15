@@ -7,3 +7,8 @@ export const QUOTE_LABEL = 'Cotizar'
 export function getProductPriceLabel(product: Product): string {
   return product.price ?? QUOTE_LABEL
 }
+
+export function parsePrice(price: string): number | null {
+  const digits = price.replace(/\D/g, '')
+  return digits ? Number(digits) : null
+}

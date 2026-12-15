@@ -4,10 +4,10 @@ import BrowseEmpty from '../components/browse/BrowseEmpty'
 import BrowseFilterDrawer from '../components/browse/BrowseFilterDrawer'
 import BrowsePagination from '../components/browse/BrowsePagination'
 import CatalogFilters from '../components/browse/CatalogFilters'
-import CatalogNotice from '../components/browse/CatalogNotice'
+import { Link } from 'react-router-dom'
+import { PAGES, catalogLead } from '../data/seo'
 import CustomOrderNotice from '../components/browse/CustomOrderNotice'
 import ViewToggle, { type ViewMode } from '../components/browse/ViewToggle'
-import PageHero from '../components/PageHero'
 import ProductCard from '../components/ProductCard'
 import Seo from '../components/Seo'
 import { useCatalogFilters } from '../hooks/useCatalogFilters'
@@ -39,13 +39,13 @@ export default function Catalog() {
   return (
     <>
       <Seo page="catalog" />
-      <PageHero
-        eyebrow="Colección"
-        title="Catálogo de flores eternas"
-        lead="Flores, macetitas, arreglos y más, hechos a mano con limpiapipas."
-      />
+      <header className="collection-head container">
+        <h1>Catálogo de flores eternas</h1>
+        <p>Agregá tus favoritos al carrito y enviá el pedido por WhatsApp. {catalogLead}</p>
+        <Link className="studio-link" to={PAGES.roses.path}>Ver arreglos de rosas eternas →</Link>
+      </header>
 
-      <section className="section bg-beige">
+      <section className="collection-list" data-section="catalogo">
         <div className="browse-shell">
           <aside className="browse-sidebar" aria-label="Filtros de catálogo">
             <h2 className="browse-sidebar-title label-caps">Filtros</h2>
@@ -69,8 +69,6 @@ export default function Catalog() {
           </BrowseFilterDrawer>
 
           <div className="browse-products-area">
-            <CatalogNotice />
-            <CustomOrderNotice />
             {pagination.totalItems > 0 ? (
               <>
                 <div className={`browse-grid browse-grid--${viewMode}`}>
@@ -78,12 +76,13 @@ export default function Catalog() {
                     <ProductCard key={product.id} product={product} />
                   ))}
                 </div>
+                <CustomOrderNotice />
                 <BrowsePagination pagination={pagination} />
               </>
             ) : (
               <BrowseEmpty
                 title="Muy pronto"
-                message="Todavía no hay productos en este filtro, pero podemos hacer lo que nos pidas: escríbenos por WhatsApp."
+                message="Todavía no hay productos en este filtro, pero podemos hacer lo que nos pidas: escribinos por WhatsApp."
               />
             )}
           </div>

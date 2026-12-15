@@ -45,7 +45,7 @@ export default function Footer() {
           </div>
 
           <div className="footer-social">
-            <h4 className="label-caps">Síguenos</h4>
+            <h4 className="label-caps">Seguinos</h4>
             <SocialLinks size="md" onDark />
           </div>
         </div>
@@ -59,10 +59,6 @@ export default function Footer() {
           <p className="footer-credit">
             Desarrollado por{' '}
             <ExternalLink href={SITE_DEVELOPER.url}>{SITE_DEVELOPER.name}</ExternalLink>
-          </p>
-          <p className="footer-credit footer-credit--pitch">
-            Sabemos de flores eternas y de sitios web. ¿Quieres tu página? Visita{' '}
-            <ExternalLink href={SITE_DEVELOPER.url}>{SITE_DEVELOPER.domain}</ExternalLink>.
           </p>
         </div>
       </div>

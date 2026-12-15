@@ -1,4 +1,5 @@
-import { galleryCardSrcSet, type GalleryItem } from '../data/gallery'
+import { Link } from 'react-router-dom'
+import { galleryAlt, galleryCardSrcSet, type GalleryItem } from '../data/gallery'
 import ExpandIcon from './icons/ExpandIcon'
 import GalleryImage from './GalleryImage'
 
@@ -12,7 +13,7 @@ interface GalleryCardProps {
 // Width the card photo is shown at. Browsers that support `auto` measure the lazy image
 // themselves; the rest use the estimate: the home preview is full width on phones, the gallery
 // grid has two columns there, and both are about a quarter of the page on larger screens.
-const PREVIEW_SIZES = 'auto, (max-width: 768px) 100vw, 25vw'
+const PREVIEW_SIZES = 'auto, (max-width: 768px) 50vw, 25vw'
 const GRID_SIZES = 'auto, (max-width: 768px) 50vw, 25vw'
 
 export default function GalleryCard({ item, onOpen, preview = false }: GalleryCardProps) {
@@ -26,7 +27,7 @@ export default function GalleryCard({ item, onOpen, preview = false }: GalleryCa
         srcSet={cover && galleryCardSrcSet(cover)}
         sizes={preview ? PREVIEW_SIZES : GRID_SIZES}
         color={item.color}
-        title={`${item.title} — flores eternas de limpiapipas`}
+        title={galleryAlt(item, 0)}
         illustration={item.illustration}
         imageClassName="gallery-photo--card"
       />
@@ -43,24 +44,26 @@ export default function GalleryCard({ item, onOpen, preview = false }: GalleryCa
     </div>
   )
 
-  if (preview) {
-    return (
-      <article className="gallery-card browse-card gallery-card--preview" aria-label={item.title}>
-        {media}
-      </article>
-    )
-  }
-
+  const caption = <span className="gallery-title">{item.title}</span>
   return (
-    <article className="gallery-card browse-card">
-      <button
-        type="button"
-        className="gallery-card-hitarea"
-        onClick={onOpen}
-        aria-label={`Ver ${item.title}`}
-      >
-        {media}
-      </button>
+    <article className="gallery-card browse-card" id={item.id} data-item={item.id}>
+      {preview ? (
+        <Link to={'/galeria#' + item.id}>{media}{caption}</Link>
+      ) : (
+        <a href={cover} className="gallery-card-hitarea"
+          onClick={(event) => {
+            if (!onOpen || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+            event.preventDefault()
+            onOpen()
+          }}
+          aria-label={'Ver ' + item.title}>
+          {media}{caption}
+        </a>
+      )}
+      {!preview && ['post1', 'post24', 'post26'].includes(item.id) &&
+        <Link className="gallery-related" to="/catalogo/rosas-eternas">Ver rosas eternas →</Link>}
+      {!preview && item.id === 'post14' &&
+        <Link className="gallery-related" to="/catalogo/broche-loto-rosa">Ver broche de loto →</Link>}
     </article>
   )
 }

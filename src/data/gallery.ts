@@ -17,21 +17,59 @@ function galleryImages(folder: string, filenames: string[]): string[] {
 
 // Keep in sync with THUMB_WIDTH in scripts/generate-gallery-thumbs.mjs
 const GALLERY_THUMB_WIDTH = 540
-const GALLERY_FULL_WIDTH = 1081
+
 
 /** `srcset` for a gallery photo shown in a card: the small copy, with the full photo as the larger candidate. */
 export function galleryCardSrcSet(image: string): string {
   const thumb = image.replace('/gallery/', '/gallery-thumbs/')
-  return `${thumb} ${GALLERY_THUMB_WIDTH}w, ${image} ${GALLERY_FULL_WIDTH}w`
+  const width = /\/post(14|17|19|20|21|22|23|24|25|26)\//.test(image) ? 1080 : 1081
+  return `${thumb} ${GALLERY_THUMB_WIDTH}w, ${image} ${width}w`
+}
+
+const roses: GalleryItem = {
+  id: 'post24',
+  title: 'Tres rosas rojo vino y una blanca',
+  description: 'Un florero rosado con lazo blanco y ramitas de flores pequeñas. Elegí los colores de tus rosas.',
+  illustration: 'rosa',
+  images: galleryImages('post24', ['post24-1.webp', 'post24-2.webp']),
+  color: '#962b46',
+}
+
+const elephants: GalleryItem = {
+  id: 'post25',
+  title: 'Elefantitos de limpiapipas',
+  description: 'Un elefantito azul entre compañeros grises. Cada uno está hecho a mano, con orejas y patitas rosadas.',
+  illustration: 'elefante',
+  images: galleryImages('post25', ['post25-1.webp']),
+  color: '#70B8DC',
+}
+
+const bunnyRoses: GalleryItem = {
+  id: 'post26',
+  title: 'Rosas con conejito',
+  description: 'Un conejito con lazo rojo asoma entre tres rosas color vino y una blanca. El arreglo lleva ramitas blancas y un florero verde menta.',
+  illustration: 'conejo',
+  images: galleryImages('post26', ['post26-1.webp', 'post26-2.webp']),
+  color: '#A03351',
 }
 
 export const galleryItems: GalleryItem[] = [
+  ...(import.meta.env.VITE_SHOW_ROSES === 'true' ? [bunnyRoses, roses] : []),
+  ...(import.meta.env.VITE_SHOW_ELEPHANTS === 'true' ? [elephants] : []),
+  {
+    id: 'post23',
+    title: 'Clivias, cempasúchiles y margaritas',
+    description: 'Clivias verdes, cempasúchiles y margaritas en un florero blanco. Podés pedir una combinación de colores a tu gusto.',
+    illustration: 'arreglo',
+    images: galleryImages('post23', ['post23-1.webp', 'post23-2.webp']),
+    color: '#E68717',
+  },
   {
     id: 'post22',
     title: 'Macetita con osito polar',
     description:
       'Macetita con osito polar y tulipanes rosados, con lazo blanco y encaje. Ideal para sorprender a alguien en su cumpleaños.',
-    illustration: 'osito',
+    illustration: 'macetita-animal',
     images: galleryImages('post22', ['post22-1.webp', 'post22-2.webp']),
     color: '#F4B6C8',
   },
@@ -49,16 +87,16 @@ export const galleryItems: GalleryItem[] = [
     title: 'Broches de solapa',
     description:
       'Broches florales hechos a mano para complementar un atuendo: orquídea fucsia, claveles rosados y margarita blanca. Ideales para bodas, eventos y celebraciones.',
-    illustration: 'flor',
+    illustration: 'broche',
     images: galleryImages('post20', ['post20-1.webp', 'post20-2.webp', 'post20-3.webp']),
     color: '#C2185B',
   },
   {
     id: 'post19',
-    title: 'Broches florales',
+    title: 'Broches de girasoles, tulipanes y azucenas',
     description:
       'Broches de solapa hechos a mano: ramo morado, flor azul y blanca, girasoles, crisantemo amarillo y naranja, margaritas, azucenas rosas, tulipanes rojos y ramo rosa con tallo azul.',
-    illustration: 'flor',
+    illustration: 'broche',
     images: galleryImages('post19', [
       'post19-1.webp',
       'post19-2.webp',
@@ -73,9 +111,9 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: 'post14',
-    title: 'Broches florales',
+    title: 'Broches de loto, cempasúchil y rosas',
     description: 'Broches florales hechos a mano, en distintos diseños y colores.',
-    illustration: 'flor',
+    illustration: 'broche',
     images: galleryImages('post14', [
       'post14-1.webp',
       'post14-2.webp',
@@ -128,7 +166,7 @@ export const galleryItems: GalleryItem[] = [
     title: 'Nuestras macetitas',
     description:
       'Girasoles, tulipanes, hortensia y macetitas hechas a mano con limpiapipas.',
-    illustration: 'girasol',
+    illustration: 'macetita',
     images: galleryImages('post10', [
       'post10-1.webp',
       'post10-2.webp',
@@ -142,7 +180,7 @@ export const galleryItems: GalleryItem[] = [
     title: 'Macetita de Corazones',
     description:
       'Composición en macetita que contiene flores en forma de corazón color rosa con perlas.',
-    illustration: 'arreglo',
+    illustration: 'macetita',
     images: galleryImages('post9', ['post9.webp']),
     color: '#E8A0B8',
   },
@@ -151,24 +189,15 @@ export const galleryItems: GalleryItem[] = [
     title: 'Macetitas de Gerberas',
     description:
       'Nuestras macetitas de Gerberas, una rosa, una azul y una roja.',
-    illustration: 'arreglo',
+    illustration: 'macetita',
     images: galleryImages('post8', ['post8-1.webp', 'post8-2.webp', 'post8-3.webp', 'post8-4.webp']),
     color: '#A8C8E8',
-  },
-  {
-    id: 'post7',
-    title: 'Arreglo de Clivias con Cempasúchil',
-    description:
-      'Composición en florero que contiene varias Clivias, 2 Cempasúchil y 3 Margaritas.',
-    illustration: 'rosa',
-    images: galleryImages('post7', ['post7.webp']),
-    color: '#B83B4A',
   },
   {
     id: 'post6',
     title: 'Macetita de Tulipanes',
     description: 'Composición en macetita que contiene 6 Tulipanes de diferentes colores.',
-    illustration: 'margarita',
+    illustration: 'macetita',
     images: galleryImages('post6', ['post6.webp']),
     color: '#F5F0E8',
   },
@@ -177,7 +206,7 @@ export const galleryItems: GalleryItem[] = [
     title: 'Orquídeas',
     description:
       'Composición experimental en candela de madera con 3 Orquídeas blancas.',
-    illustration: 'centro-mesa',
+    illustration: 'orquidea',
     images: galleryImages('post4', ['post4.webp']),
     color: '#9B6B9E',
   },
@@ -185,26 +214,26 @@ export const galleryItems: GalleryItem[] = [
     id: 'post3',
     title: 'Hortensia',
     description: 'Composición en florero que contiene una Hortensia morada.',
-    illustration: 'ramo',
+    illustration: 'hortensia',
     images: galleryImages('post3', ['post3.webp']),
-    color: '#E8B4B8',
+    color: '#9971C2',
   },
   {
     id: 'post2',
-    title: 'Arreglo de Girasoles',
+    title: 'Girasoles en florero redondo',
     description: 'Composición en florero que contiene 3 Girasoles Pequeños.',
     illustration: 'arreglo',
     images: galleryImages('post2', ['post2.webp']),
-    color: '#C45C6A',
+    color: '#F0C040',
   },
   {
     id: 'post1',
     title: 'Arreglo de Rosas',
     description:
       'Composición en florero que contiene 3 Rosas vino, 1 Rosa blanca y 2 ramitas de Gypsophila.',
-    illustration: 'ramo',
+    illustration: 'rosa',
     images: galleryImages('post1', ['post1.webp']),
-    color: '#D4A5C8',
+    color: '#962b46',
   },
   {
     id: 'post5',
@@ -219,7 +248,7 @@ export const galleryItems: GalleryItem[] = [
     id: 'post11',
     title: 'Rosas',
     description: 'Nuestras Rosas, una roja y una amarilla.',
-    illustration: 'ramo',
+    illustration: 'rosa',
     images: galleryImages('post11', ['post11.webp']),
     color: '#E8A838',
   },
@@ -227,9 +256,9 @@ export const galleryItems: GalleryItem[] = [
     id: 'post12',
     title: 'Girasol',
     description: 'Nuestro Girasol mediano con pétalo grueso.',
-    illustration: 'arreglo',
+    illustration: 'girasol',
     images: galleryImages('post12', ['post12-1.webp', 'post12-2.webp']),
-    color: '#6C265B',
+    color: '#E8A838',
   },
   {
     id: 'post13',
@@ -238,7 +267,7 @@ export const galleryItems: GalleryItem[] = [
       'Composición en florero con 3 Girasoles medianos de pétalo delgado.',
     illustration: 'girasol',
     images: galleryImages('post13', ['post13.webp']),
-    color: '#C45C6A',
+    color: '#F0C040',
   },
 ]
 
@@ -251,28 +280,41 @@ function pickGalleryItems(ids: readonly string[]): GalleryItem[] {
   })
 }
 
-// How many of the newest posts open the gallery, ahead of the hand-picked ones below.
-const GALLERY_TOP_RECENT = 6
-// Recent posts kept out of the top so it doesn't open with three posts of brooches (Broches florales).
-const galleryTopSkipIds = ['post14']
-// Hortensia, Clivias con Cempasúchil, Macetita de Corazones, Lavanda
-const galleryTopPickIds = ['post3', 'post7', 'post9', 'post18']
+const highlights = pickGalleryItems(['post26', 'post25', 'post24', 'post23', 'post22', 'post15', 'post21', 'post3', 'post20', 'post18'])
+export const galleryOrderedItems = [...highlights, ...galleryItems.filter((item) => !highlights.includes(item))]
 
-/** The posts the gallery shows before "Ver todas las creaciones": the newest ones, then the picks. */
-export const galleryTopItems: GalleryItem[] = [
-  ...galleryItems.filter((item) => !galleryTopSkipIds.includes(item.id)).slice(0, GALLERY_TOP_RECENT),
-  ...pickGalleryItems(galleryTopPickIds),
-]
+export function getHomeGalleryPreview() {
+  return pickGalleryItems(['post26', 'post25', 'post23', 'post24', 'post3', 'post15', 'post21']).slice(0, 4)
+}
 
-/** Every post in the order the gallery shows them: the top ones first, then the rest. */
-export const galleryOrderedItems: GalleryItem[] = [
-  ...galleryTopItems,
-  ...galleryItems.filter((item) => !galleryTopItems.includes(item)),
-]
+const captions: Record<string, string[]> = {
+  post1: ['Tres rosas vino y una blanca con ramitas blancas en un florero gris acanalado'],
+  post2: ['Tres girasoles pequeños en un florero redondo beige'],
+  post3: ['Hortensia morada en un florero blanco alargado'],
+  post4: ['Orquídeas blancas sobre una base horizontal de madera'],
+  post5: ['Girasoles y margaritas en un florero gris de cuello largo'],
+  post6: ['Tulipanes de distintos colores en una macetita de fibras naturales'],
+  post8: ['Tres macetitas de gerberas rosa, azul y roja', 'Gerbera roja en macetita', 'Gerbera azul en macetita', 'Gerbera rosada en macetita'],
+  post9: ['Corazones rosados en una macetita con lazo blanco'],
+  post10: ['Grupo de macetitas con girasoles, tulipanes y hortensia', 'Tres macetas con girasoles de distintas alturas', 'Tulipanes blancos, rosados y anaranjados en macetita', 'Hortensia violeta en macetita'],
+  post11: ['Rosa roja y rosa amarilla en un florero blanco'],
+  post12: ['Girasol de pétalos gruesos con lazo blanco en florero verde', 'Detalle del girasol de limpiapipas y sus hojas'],
+  post13: ['Tres girasoles de pétalos delgados en un florero blanco'],
+  post14: ['Broche de loto rosa sobre solapa oscura', 'Broche de flores amarillas', 'Broche de cempasúchil amarillo', 'Broche de flor morada', 'Broche de flores anaranjadas', 'Broche de rosas fucsia', 'Broche de flores blancas', 'Broche de flores celestes'],
+  post15: ['Ramo de gerberas, margaritas y cempasúchiles visto de lado', 'Vista frontal del ramo con envoltura blanca y lazo dorado'],
+  post16: ['Cabecitas de conejo, pulpo, perro y cerdito de limpiapipas'],
+  post17: ['Macetas de lavanda, girasol, tulipanes y cactus'],
+  post18: ['Lavanda de limpiapipas en un florero blanco sobre madera'],
+  post19: ['Broche de ramo morado', 'Broche de flor azul y blanca', 'Broche de girasoles', 'Broche de crisantemo amarillo y naranja', 'Broche de margaritas blancas', 'Broche de azucenas rosadas', 'Broche de tulipanes rojos', 'Broche de ramo rosado con tallo azul'],
+  post20: ['Orquídea fucsia sobre camisa oscura', 'Broche de claveles rosados', 'Broche de margarita blanca'],
+  post21: ['Macetita de tulipanes y lirios al sol', 'Detalle de los tulipanes amarillos y lirios blancos'],
+  post22: ['Osito polar rodeado de tulipanes rosados en una macetita blanca', 'Vista frontal de la macetita de osito polar con encaje y lazo'],
+  post23: ['Clivias verdes, cempasúchiles y margaritas en un florero blanco redondo', 'Detalle de los pétalos naranjas junto a las margaritas blancas'],
+  post25: ['Elefantito azul de limpiapipas al frente de un grupo de elefantitos grises con orejas rosadas'],
+  post26: ['Conejito blanco entre rosas color vino y una rosa blanca en un florero verde menta', 'Detalle del lazo rojo y las orejas rosadas del conejito sobre las rosas de limpiapipas'],
+  post24: ['Tres rosas rojo vino y una blanca en un florero rosado con lazo blanco', 'Detalle de la rosa blanca entre rosas de color vino y ramitas blancas'],
+}
 
-// The home preview shows the first five posts of the gallery, skipping the second one.
-const HOME_GALLERY_PREVIEW_POSITIONS = [0, 2, 3, 4]
-
-export function getHomeGalleryPreview(): GalleryItem[] {
-  return HOME_GALLERY_PREVIEW_POSITIONS.flatMap((position) => galleryOrderedItems[position] ?? [])
+export function galleryAlt(item: GalleryItem, index: number) {
+  return captions[item.id]?.[index] ?? item.title
 }

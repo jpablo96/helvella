@@ -1,59 +1,34 @@
 import { Link } from 'react-router-dom'
-import { HOME_PANEL_IDS } from '../../constants/home'
-import { HERO_VIDEO_IS_PLACEHOLDER, HERO_VIDEO_URL } from '../../data/site'
-import { revealDelay } from '../../utils/revealDelay'
+import { getWhatsAppCustomOrderUrl } from '../../data/contact'
+import ExternalLink from '../ExternalLink'
 import ArrowIcon from '../icons/ArrowIcon'
-import { IconConstruction } from '../icons/BrandIcons'
-import HomePanel from './HomePanel'
-import HomeScrollHint from './HomeScrollHint'
+import WhatsAppIcon from '../icons/WhatsAppIcon'
 
 export default function HomeHero() {
   return (
-    <HomePanel id={HOME_PANEL_IDS.hero} className="home-panel--hero" initialVisible>
-      <div className="hero home-reveal">
-        <video
-          className="hero__video"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          aria-label="Video de presentación de Helvella"
-        >
-          <source src={HERO_VIDEO_URL} type="video/mp4" />
-        </video>
-        <div className="hero__scrim" aria-hidden="true" />
-        {HERO_VIDEO_IS_PLACEHOLDER && (
-          <p className="hero__placeholder-badge">
-            <IconConstruction size={14} className="hero__placeholder-icon" />
-            <span>
-              <strong className="hero__placeholder-label">En construcción</strong>
-              <span aria-hidden="true"> · </span>
-              Video temporal de @cchflorist.mlk, no es propiedad de Helvella
-            </span>
-          </p>
-        )}
-
-        <header className="hero__content home-reveal" style={revealDelay(1)}>
-          <h1 className="hero__heading">
-            <span className="eyebrow">Flores eternas en Costa Rica</span>
-            <span className="hero__title">
-              Flores que el tiempo <em>no marchita</em>
-            </span>
-          </h1>
-          <p className="hero__lead">
-            Flores eternas hechas a mano con limpiapipas, pétalo a pétalo, con envíos a todo el
-            país.
-          </p>
-          <div className="hero__actions">
-            <Link to="/catalogo" className="btn btn-primary">
-              Ver catálogo
-              <ArrowIcon className="btn-icon btn-icon--arrow" />
-            </Link>
-          </div>
-        </header>
+    <section className="studio-hero container" data-section="portada">
+      <div className="studio-copy">
+        <h1>
+          <span className="studio-label">Flores eternas en Costa Rica</span>
+          Flores que el tiempo <em>no marchita</em>
+        </h1>
+        <p>Elegí las flores y los colores. Armamos tu arreglo a mano con limpiapipas y lo enviamos a cualquier parte de Costa Rica.</p>
+        <div className="studio-actions">
+          <Link className="btn btn-primary" to="/catalogo">
+            Ver catálogo y precios <ArrowIcon />
+          </Link>
+          <ExternalLink className="studio-link" href={getWhatsAppCustomOrderUrl()}>
+            <WhatsAppIcon size={18} /> Cotizar un arreglo por WhatsApp
+          </ExternalLink>
+        </div>
       </div>
-      <HomeScrollHint targetId={HOME_PANEL_IDS.featured} tone="ciruela" />
-    </HomePanel>
+      <figure className="studio-photo">
+        <img src="/gallery/post1/post1.webp" width="1081" height="1351"
+          srcSet="/gallery-thumbs/post1/post1.webp 540w, /portada.webp 800w, /gallery/post1/post1.webp 1081w"
+          sizes="(max-width: 680px) min(90vw, 20rem, max(12rem, 34svh)), min(43vw, 32rem, max(19rem, 54svh))"
+          fetchPriority="high"
+          alt="Arreglo de tres rosas rojo vino y una blanca de limpiapipas en un florero gris" />
+      </figure>
+    </section>
   )
 }

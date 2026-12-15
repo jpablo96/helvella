@@ -253,3 +253,10 @@
     text-transform: uppercase;
   }
 }
+.gallery-lightbox-info .studio-link { margin-top: .7rem; min-height: 40px; }
+.gallery-lightbox-bubble .gallery-lightbox-info { padding: 1.1rem 1.4rem; }
+.gallery-lightbox-bubble .gallery-lightbox-info h2 { font-size: 1.7rem; }
+.gallery-lightbox-visual { margin-inline: auto; }
+@media (max-height: 590px) {
+  .gallery-lightbox-bubble .gallery-lightbox-content { min-width: min(310px, var(--gallery-image-max-width)); }
+}

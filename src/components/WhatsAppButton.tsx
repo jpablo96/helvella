@@ -1,7 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useCallback, useRef, useState } from 'react'
 import { MOBILE_MEDIA_QUERY } from '../constants/breakpoints'
-import { HOME_PANEL_IDS, getHomeScrollRoot } from '../constants/home'
 import { ORDER_CTA_LABEL, getWhatsAppOrderUrl } from '../data/contact'
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock'
 import { useCloseOnDesktopResize } from '../hooks/useCloseOnDesktopResize'
@@ -15,35 +13,7 @@ import WhatsAppIcon from './icons/WhatsAppIcon'
 import './WhatsAppButton.css'
 
 const whatsAppUrl = getWhatsAppOrderUrl()
-const FLOAT_ARIA_LABEL = `${ORDER_CTA_LABEL} por WhatsApp`
-const HERO_VISIBLE_RATIO = 0.45
-
-/** True while the home hero fills most of the screen on mobile, where the button shows its label. */
-function useHomeHeroInView(enabled: boolean) {
-  const [inView, setInView] = useState(false)
-
-  useEffect(() => {
-    const scrollRoot = enabled ? getHomeScrollRoot() : null
-    const hero = enabled ? document.getElementById(HOME_PANEL_IDS.hero) : null
-
-    if (!scrollRoot || !hero) {
-      setInView(false)
-      return
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) =>
-        setInView(entry.isIntersecting && entry.intersectionRatio >= HERO_VISIBLE_RATIO),
-      { root: scrollRoot, threshold: [0, HERO_VISIBLE_RATIO, 0.6, 1] },
-    )
-
-    observer.observe(hero)
-    return () => observer.disconnect()
-  }, [enabled])
-
-  return inView
-}
-
+const FLOAT_ARIA_LABEL = ORDER_CTA_LABEL
 function FloatContent() {
   return (
     <>
@@ -55,11 +25,9 @@ function FloatContent() {
 
 /** Floating order button: a direct link on desktop, a small chat sheet on mobile. */
 export default function WhatsAppButton() {
-  const { pathname } = useLocation()
   const [chatOpen, setChatOpen] = useState(false)
   const floatRef = useRef<HTMLButtonElement>(null)
   const isMobile = useMediaQuery(MOBILE_MEDIA_QUERY)
-  const heroInView = useHomeHeroInView(pathname === '/' && isMobile)
 
   const setChat = useCallback((open: boolean) => {
     setChatOpen(open)
@@ -118,7 +86,7 @@ export default function WhatsAppButton() {
           <div className="whatsapp-chat-body">
             <div className="whatsapp-chat-bubble">
               <p>Hola 👋</p>
-              <p>¿Tenés alguna consulta o deseas hacer tu pedido por WhatsApp?</p>
+              <p>¿Tenés alguna consulta o querés hacer tu pedido por WhatsApp?</p>
             </div>
 
             <ExternalLink
@@ -140,7 +108,6 @@ export default function WhatsAppButton() {
         className={cx(
           'whatsapp-float',
           chatOpen && 'whatsapp-float--chat-open',
-          heroInView && 'whatsapp-float--hero-label',
         )}
         onClick={() => setChat(true)}
         aria-label={FLOAT_ARIA_LABEL}

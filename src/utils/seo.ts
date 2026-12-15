@@ -1,7 +1,8 @@
 import { SOCIAL_URLS, WHATSAPP_NUMBER, formatPhoneNumber } from '../data/contact'
 import { FAQ } from '../data/faq'
-import { galleryItems } from '../data/gallery'
-import { products } from '../data/products'
+import { galleryAlt, galleryItems } from '../data/gallery'
+import { parsePrice } from '../data/productDisplay'
+import { productById } from '../data/products'
 import { PAGES, SEO_KEYWORDS, type PageKey, type PageSeo } from '../data/seo'
 import {
   BUSINESS_PHOTO_URL,
@@ -63,12 +64,6 @@ function buildBusiness(): Record<string, unknown> {
   }
 }
 
-/** "₡3.000" -> 3000. */
-function parsePrice(price: string): number | null {
-  const digits = price.replace(/\D/g, '')
-  return digits ? Number(digits) : null
-}
-
 // Google's product snippets need a Product that carries its own priced offer, so
 // products quoted on request ("Cotizar") are left out of the markup; the page still lists them.
 function buildProduct(product: Product, catalogUrl: string, amount: number): Record<string, unknown> {
@@ -91,23 +86,6 @@ function buildProduct(product: Product, catalogUrl: string, amount: number): Rec
   }
 }
 
-/** The fixed-price catalog as the business's list of products. */
-function buildOfferCatalog(url: string): Record<string, unknown> {
-  const items = products.flatMap((product) => {
-    const amount = product.price ? parsePrice(product.price) : null
-    return amount === null ? [] : [buildProduct(product, url, amount)]
-  })
-
-  return {
-    '@type': 'OfferCatalog',
-    '@id': `${url}#catalogo`,
-    name: 'Catálogo de flores eternas',
-    url,
-    numberOfItems: items.length,
-    itemListElement: items,
-  }
-}
-
 /** Every gallery photo with its caption, so image search can read them. */
 function buildImageGallery(url: string): Record<string, unknown> {
   return {
@@ -116,11 +94,11 @@ function buildImageGallery(url: string): Record<string, unknown> {
     name: 'Galería de flores eternas',
     url,
     image: galleryItems.flatMap((item) =>
-      item.images.map((image) => ({
+      item.images.map((image, index) => ({
         '@type': 'ImageObject',
         contentUrl: absoluteUrl(image),
         name: item.title,
-        caption: item.description,
+        caption: galleryAlt(item, index),
         creator: { '@id': BUSINESS_ID },
         creditText: SITE_NAME,
         copyrightNotice: SITE_NAME,
@@ -158,12 +136,19 @@ function buildJsonLd(key: PageKey, page: PageSeo): Record<string, unknown> {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluteUrl('/') },
-        { '@type': 'ListItem', position: 2, name: page.breadcrumb, item: url },
+        ...(page.path.startsWith('/catalogo/') ? [
+          { '@type': 'ListItem', position: 2, name: 'Catálogo', item: absoluteUrl(PAGES.catalog.path) },
+        ] : []),
+        { '@type': 'ListItem', position: page.path.startsWith('/catalogo/') ? 3 : 2, name: page.breadcrumb, item: url },
       ],
     })
   }
 
-  if (key === 'catalog') graph.push(buildOfferCatalog(url))
+  if (key === 'lotus') {
+    const product = productById('broche-loto-rosa')
+    const price = product.price && !product.priceFrom ? parsePrice(product.price) : null
+    if (price !== null && product.available) graph.push(buildProduct(product, url, price))
+  }
   if (key === 'gallery') graph.push(buildImageGallery(url))
 
   if (key === 'home') {
@@ -184,7 +169,10 @@ function buildJsonLd(key: PageKey, page: PageSeo): Record<string, unknown> {
 export function buildPageHead(key: PageKey): PageHead {
   const page: PageSeo = PAGES[key]
   const canonical = absoluteUrl(page.path)
-  const image = absoluteUrl(SHARE_IMAGE.url)
+  const share = key === 'lotus' || key === 'roses'
+    ? { url: '/og-' + key + '.jpg', alt: page.socialTitle }
+    : SHARE_IMAGE
+  const image = absoluteUrl(share.url)
   const name = (metaName: string, content: string): MetaTag => ({
     attribute: 'name',
     key: metaName,
@@ -214,12 +202,12 @@ export function buildPageHead(key: PageKey): PageHead {
       property('og:image:type', SHARE_IMAGE.type),
       property('og:image:width', String(SHARE_IMAGE.width)),
       property('og:image:height', String(SHARE_IMAGE.height)),
-      property('og:image:alt', SHARE_IMAGE.alt),
+      property('og:image:alt', share.alt),
       name('twitter:card', 'summary_large_image'),
       name('twitter:title', page.socialTitle),
       name('twitter:description', page.description),
       name('twitter:image', image),
-      name('twitter:image:alt', SHARE_IMAGE.alt),
+      name('twitter:image:alt', share.alt),
     ],
     jsonLd: buildJsonLd(key, page),
   }

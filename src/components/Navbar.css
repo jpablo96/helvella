@@ -245,7 +245,14 @@
   opacity: 1;
 }
 
+@media (min-width: 769px) and (max-width: 1010px) {
+  .navbar .navbar-nav { gap: 1.15rem; }
+  .navbar .nav-link { letter-spacing: .12em; }
+}
+
 @media (max-width: 768px) {
+  .navbar-mobile { max-height: calc(100dvh - var(--nav-height)); overflow-y: auto; }
+
   .navbar-nav {
     display: none;
   }

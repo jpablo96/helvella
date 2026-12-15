@@ -11,8 +11,8 @@ export default function CustomOrderNotice() {
         <IconPersonalized size={26} />
       </span>
       <div className="browse-notice-text">
-        <h2 className="browse-notice-title">¿No ves lo que buscas? Lo hacemos</h2>
-        <p>Cuéntanos tu idea por WhatsApp.</p>
+        <h2 className="browse-notice-title">¿No ves lo que buscás? Lo hacemos</h2>
+        <p>Contanos tu idea por WhatsApp.</p>
       </div>
       <ExternalLink href={getWhatsAppCustomOrderUrl()} className="btn btn-whatsapp browse-notice-btn">
         <WhatsAppIcon size={18} />

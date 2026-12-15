@@ -17,14 +17,14 @@ export default function OrderCta() {
         <h2>
           ¿Hacemos tu <em>pedido</em>?
         </h2>
-        <p>Escríbenos con tu idea y creamos el arreglo perfecto para tu ocasión.</p>
+        <p>Escribinos con tu idea y creamos el arreglo perfecto para tu ocasión.</p>
       </header>
 
       <ul className="order-cta-features">
         {features.map(({ icon: Icon, title, text }) => (
           <li key={title} className="order-cta-feature">
             <span className="order-cta-feature-icon" aria-hidden="true">
-              <Icon size={24} />
+              <Icon size={28} />
             </span>
             <h3>{title}</h3>
             <p>{text}</p>

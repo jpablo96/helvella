@@ -1,3 +1,6 @@
+import { galleryAlt } from '../../data/gallery'
+import ExternalLink from '../ExternalLink'
+import { WHATSAPP_URL } from '../../data/contact'
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type SyntheticEvent } from 'react'
 import type { GalleryItem } from '../../data/gallery'
 import { useLightbox } from '../../hooks/useLightbox'
@@ -43,7 +46,7 @@ function getSlideMaxBounds() {
   const margin = window.matchMedia(COMPACT_QUERY).matches ? COMPACT_MARGIN : WIDE_MARGIN
   const viewport = getCssViewportSize()
   const maxWidth = Math.min(1081, viewport.width - margin.x)
-  const maxHeight = Math.min(1351, viewport.height - margin.y)
+  const maxHeight = Math.max(100, Math.min(1351, viewport.height - margin.y - 60))
 
   return { maxWidth, maxHeight }
 }
@@ -59,6 +62,7 @@ function getDisplayedSlideSize(naturalWidth: number, naturalHeight: number): Sli
 }
 
 export default function GalleryLightbox({ item, onClose, onPrev, onNext }: GalleryLightboxProps) {
+  const touch = useRef<{ x: number; y: number } | null>(null)
   const [slideIndex, setSlideIndex] = useState(0)
   const [frameSize, setFrameSize] = useState<SlideSize | null>(null)
   const slideSizesRef = useRef<Map<string, SlideSize>>(new Map())
@@ -81,11 +85,7 @@ export default function GalleryLightbox({ item, onClose, onPrev, onNext }: Galle
     [activeImage],
   )
 
-  useEffect(() => {
-    slideSizesRef.current.clear()
-    slidePhotoRefs.current.clear()
-    setSlideIndex(0)
-  }, [item.id])
+
 
   useEffect(() => {
     images.forEach((src) => {
@@ -197,7 +197,19 @@ export default function GalleryLightbox({ item, onClose, onPrev, onNext }: Galle
               </button>
             )}
 
-            <div className="gallery-lightbox-slides">
+            <div className="gallery-lightbox-slides"
+              onTouchStart={({ touches }) => {
+                touch.current = touches.length === 1 ? { x: touches[0].clientX, y: touches[0].clientY } : null
+              }}
+              onTouchEnd={({ changedTouches }) => {
+                if (!touch.current || item.video) return
+                const dx = changedTouches[0].clientX - touch.current.x
+                const dy = changedTouches[0].clientY - touch.current.y
+                touch.current = null
+                if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+                if (dx < 0) (hasNextSlide ? showNextSlide : onNext)?.()
+                else (hasPrevSlide ? showPrevSlide : onPrev)?.()
+              }}>
               {item.video ? (
                 <video
                   key={item.video}
@@ -227,7 +239,8 @@ export default function GalleryLightbox({ item, onClose, onPrev, onNext }: Galle
                     }
                   }}
                   src={src}
-                  alt={`${item.title}${hasMultipleSlides ? ` (${index + 1} de ${images.length})` : ''}`}
+                  alt={galleryAlt(item, index)}
+                  aria-hidden={index !== slideIndex}
                   className={cx(
                     'gallery-photo gallery-lightbox-slide-photo',
                     index === slideIndex && 'is-active',
@@ -261,6 +274,10 @@ export default function GalleryLightbox({ item, onClose, onPrev, onNext }: Galle
           <div className="image-lightbox-info gallery-lightbox-info">
             <h2>{item.title}</h2>
             <p>{item.description}</p>
+            <ExternalLink className="studio-link" data-section="visor" data-item={item.id}
+              href={WHATSAPP_URL + '?text=' + encodeURIComponent('¡Hola! Vi «' + item.title + '» en la galería de Helvella. ¿Me cotizás algo parecido?')}>
+              Quiero uno parecido →
+            </ExternalLink>
           </div>
         </div>
       }

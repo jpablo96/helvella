@@ -15,17 +15,17 @@ export const FAQ: FaqItem[] = [
   {
     question: '¿Hacen envíos de flores eternas a todo Costa Rica?',
     answer:
-      'Sí. Hacemos envíos a todo el país. Escríbenos por WhatsApp y coordinamos la entrega de tu pedido.',
+      'Sí. Hacemos envíos a todo el país. Decinos tu localidad y la fecha que necesitás. Por WhatsApp te confirmamos el plazo y el costo de envío antes de tomar el pedido.',
   },
   {
     question: '¿Qué flores y arreglos puedo pedir?',
     answer:
-      'Rosas, girasoles, tulipanes, hortensias, orquídeas, gerberas, lavanda, margaritas y muchas más, además de macetitas, mini ramitos y arreglos para bodas, cumpleaños y otras ocasiones especiales. Si buscas una flor que no ves en el catálogo, pregúntanos.',
+      'Rosas, girasoles, tulipanes, hortensias, orquídeas, gerberas, lavanda, margaritas y muchas más, además de macetitas, broches y arreglos para bodas, cumpleaños y otras ocasiones especiales. Si buscás una flor que no ves en el catálogo, preguntanos.',
   },
   {
     question: '¿Puedo personalizar los colores o el arreglo?',
     answer:
-      'Sí. Los colores son personalizables según disponibilidad y también creamos arreglos a tu medida. Cuéntanos tu idea y la hacemos realidad.',
+      'Sí. Los colores son personalizables según disponibilidad y también creamos arreglos a tu medida. Contanos tu idea y la hacemos realidad.',
   },
   {
     question: '¿Cómo hago un pedido?',

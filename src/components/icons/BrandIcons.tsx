@@ -10,73 +10,53 @@ const stroke = {
   strokeLinejoin: 'round',
 } as const
 
-/** Hand offering a heart: made by hand, with care. */
+/** A hand holding a freshly made tulip. */
 export function IconArtisan({ size = 32, className }: IconProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M14 11.5c-2.3-1.5-4-2.9-4-4.7A2.1 2.1 0 0 1 14 5.6a2.1 2.1 0 0 1 4 1.2c0 1.8-1.7 3.2-4 4.7z"
-        {...stroke}
-      />
-      <path d="M2.5 14.5v7" {...stroke} />
-      <path d="M2.5 15.5h3.2c.8 0 1.5.2 2.1.6l1.4.9h3.3a1.5 1.5 0 0 1 0 3H8.8" {...stroke} />
-      <path
-        d="M12.6 19.5l5.2-2.5a1.6 1.6 0 0 1 1.8 2.6l-4.9 3c-.6.3-1.2.4-1.9.4H2.5"
-        {...stroke}
-      />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true" {...stroke}>
+      <path d="M12 12.5V9M12 12q.8-3.7 4.8-3.5Q16 12 12 12Z" />
+      <path d="M8 2.4 10.4 4 12 1.6 13.6 4 16 2.4V5a4 4 0 0 1-8 0Z" fill="currentColor" fillOpacity=".16" />
+      <rect x="1.5" y="13" width="3.5" height="8" rx=".8" />
+      <path d="M5 14h3.1c1.9 0 2.8 1.7 4.5 1.7h2a1.45 1.45 0 0 1 0 2.9H10" />
+      <path d="m15.7 18.1 4.3-3.4c1.7-1.2 3.5.9 2 2.3l-5.6 4.4c-.9.7-2.2.9-3.4.6l-8-2" />
     </svg>
   )
 }
 
-/** Flower with a sparkle: flowers that last forever. */
+/** A continuous loop for flowers that never wilt. */
 export function IconEternal({ size = 32, className }: IconProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      {[0, 72, 144, 216, 288].map((angle) => (
-        <ellipse
-          key={angle}
-          cx="11"
-          cy="5.1"
-          rx="1.45"
-          ry="2"
-          transform={`rotate(${angle} 11 8.6)`}
-          {...stroke}
-        />
-      ))}
-      <circle cx="11" cy="8.6" r="1.1" {...stroke} />
-      <path d="M11 13.4V21.5" {...stroke} />
-      <path d="M11 18.5c-2.6 0-4.3-1.4-4.8-3.6 2.6 0 4.3 1.4 4.8 3.6z" {...stroke} />
-      <path d="M19.5 2.5v4M17.5 4.5h4" {...stroke} />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true" {...stroke}>
+      <path d="M12 13C9.7 10.2 8 8 5.8 8a5 5 0 0 0 0 10c4.6 0 7.8-10 12.4-10a5 5 0 0 1 0 10C16 18 14.3 15.8 12 13Z" strokeWidth="1.95" />
+      <path d="M12 1.5q.4 3.2 3.5 3.6Q12.4 5.5 12 9q-.4-3.5-3.5-3.9Q11.6 4.7 12 1.5Z" fill="currentColor" strokeWidth=".8" />
     </svg>
   )
 }
 
-/** Gift tag with a heart: made to your measure. */
+/** A painter's palette for choosing a custom colour combination. */
 export function IconPersonalized({ size = 32, className }: IconProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M3 4.2v6.6c0 .4.2.8.5 1.1l8.6 8.6c.6.6 1.5.6 2.1 0l6.2-6.2c.6-.6.6-1.5 0-2.1l-8.6-8.6c-.3-.3-.7-.5-1.1-.5H4.2C3.5 3 3 3.5 3 4.2z"
-        {...stroke}
-      />
-      <circle cx="7.2" cy="7.2" r="1.3" {...stroke} />
-      <path
-        d="M13.4 16.4c-2-1.1-3.4-2.3-3.4-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.5-1.2 2.7-2.6 3.8z"
-        {...stroke}
-      />
+      <path d="M12 2a10 10 0 1 0 0 20c2.1 0 2.9-1.8 1.8-3.5-1.5-2.2 0-4 2.3-4h1.8c2.6 0 4.1-1.7 4.1-4C22 5.9 17.4 2 12 2Z" {...stroke} />
+      <g fill="currentColor">
+        <circle cx="6.5" cy="14" r="1.5" />
+        <circle cx="7.6" cy="8.6" r="1.5" />
+        <circle cx="12.5" cy="6.5" r="1.5" />
+        <circle cx="17.1" cy="9.3" r="1.5" />
+      </g>
     </svg>
   )
 }
 
-/** Delivery truck with motion lines. */
 export function IconShipping({ size = 20, className }: IconProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path d="M8 17.5H6V6.5h9.5v11H10.3" {...stroke} />
-      <path d="M15.5 9.5h3.6L22 12.8v4.7h-1.3M15.5 17.5h1.7" {...stroke} />
-      <circle cx="8.2" cy="17.8" r="1.8" {...stroke} />
-      <circle cx="19" cy="17.8" r="1.8" {...stroke} />
-      <path d="M1.5 9.5H4M2.5 12.5H4M1.5 15.5H4" {...stroke} />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true" {...stroke}>
+      <path d="M3.5 7V4.5H14v13H9M5 17.5H3.5V15M1 10h6m-5 2.8h3" />
+      <path d="M14 7.5h4.8l3.7 5v5H21m-4 0h-3M17 8v4.5h5.5" />
+      <g fill="currentColor" fillOpacity=".16">
+        <circle cx="7" cy="17.5" r="2.1" />
+        <circle cx="19" cy="17.5" r="2.1" />
+      </g>
     </svg>
   )
 }

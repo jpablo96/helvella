@@ -31,3 +31,7 @@
     display: inline-flex;
   }
 }
+@media (max-width: 410px) {
+  .browse-toolbar-area .view-toggle-btn { min-width: 44px; min-height: 40px; justify-content: center; }
+  .browse-toolbar-area .view-toggle-btn span { display: none; }
+}

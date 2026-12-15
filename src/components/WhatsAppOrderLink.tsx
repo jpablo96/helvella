@@ -6,6 +6,7 @@ import WhatsAppIcon from './icons/WhatsAppIcon'
 interface WhatsAppOrderLinkProps {
   /** Pre-fills the WhatsApp message with this product. */
   productName?: string
+  label?: string
   variant?: 'whatsapp' | 'order'
   iconSize?: number
   className?: string
@@ -13,6 +14,7 @@ interface WhatsAppOrderLinkProps {
 
 export default function WhatsAppOrderLink({
   productName,
+  label = ORDER_CTA_LABEL,
   variant = 'whatsapp',
   iconSize = 18,
   className,
@@ -23,7 +25,7 @@ export default function WhatsAppOrderLink({
       className={cx('btn', `btn-${variant}`, className)}
     >
       <WhatsAppIcon size={iconSize} />
-      {ORDER_CTA_LABEL}
+      {label}
     </ExternalLink>
   )
 }

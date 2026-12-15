@@ -62,8 +62,8 @@
 }
 
 .flower-svg {
-  width: 72%;
-  height: 72%;
+  width: 98%;
+  height: 98%;
   transition: transform 0.9s var(--ease-out);
 }
 
@@ -196,4 +196,14 @@
   .product-card-name {
     font-size: 1.65rem;
   }
+}
+.product-detail-photo { position: absolute; inset: 0; }
+.product-detail-photo:focus-visible { outline-offset: -4px; }
+.product-card-name a:hover { text-decoration: underline; }
+.product-card .product-card-btn { min-height: 44px; }
+.browse-grid--list .product-card .product-card-name { white-space: normal; }
+@media (max-width: 768px) {
+  .browse-grid--grid .product-card .product-card-name { display: block; overflow: visible; }
+  .browse-grid--grid .product-card .product-card-btn { font-size: .74rem; }
+  .product-card-price-block { min-height: 2.2rem; justify-content: center; }
 }

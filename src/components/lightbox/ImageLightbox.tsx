@@ -27,6 +27,19 @@ export default function ImageLightbox({
     <div
       className={cx('image-lightbox-overlay', overlayClassName)}
       onClick={onClose}
+      onKeyDown={(event) => {
+        if (event.key !== 'Tab') return
+        const stops = event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], video[controls]')
+        const first = stops[0]
+        const last = stops[stops.length - 1]
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault()
+          last?.focus()
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault()
+          first?.focus()
+        }
+      }}
       role="dialog"
       aria-modal="true"
       aria-label={label}

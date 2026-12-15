@@ -2,11 +2,13 @@ import type { ReactElement } from 'react'
 import type { FlowerVariant, IllustrationType } from './types'
 import {
   Background,
-  catalogFlowerRenderers,
+  CatalogFlower,
   IllustrationSvg,
   PetalRing,
   Stem,
 } from './flowerCatalogRenderers'
+
+import { Arreglo, Broche, Macetita, MacetitaAnimal, Ramo } from './FloralArrangements'
 
 interface ProductIllustrationProps {
   type: IllustrationType
@@ -106,19 +108,6 @@ function Margarita({ color, variant }: RendererProps) {
   )
 }
 
-function Ramo({ color, variant }: RendererProps) {
-  return (
-    <IllustrationSvg viewBox="0 0 120 120" variant={variant} color={color}>
-      <Background color={color} />
-      <ellipse cx={42} cy={38} rx={10} ry={16} fill="#C45C6A" opacity={0.85} transform="rotate(-15 42 38)" />
-      <ellipse cx={60} cy={32} rx={10} ry={17} fill={color} />
-      <ellipse cx={78} cy={38} rx={10} ry={16} fill="#E8A838" opacity={0.9} transform="rotate(15 78 38)" />
-      <path d="M48 52 Q60 46 72 52 L68 78 Q60 84 52 78 Z" fill="#FFEBCC" opacity={0.9} />
-      <rect x="57" y="78" width="6" height="18" rx="3" fill="#6C265B" opacity={0.7} />
-    </IllustrationSvg>
-  )
-}
-
 function CentroMesa({ color, variant }: RendererProps) {
   return (
     <IllustrationSvg viewBox="0 0 120 120" variant={variant} color={color}>
@@ -129,18 +118,6 @@ function CentroMesa({ color, variant }: RendererProps) {
       <circle cx="72" cy="56" r="10" fill="#C45C6A" opacity={0.8} />
       <circle cx="60" cy="48" r="11" fill="#E8A838" opacity={0.9} />
       <circle cx="60" cy="62" r="8" fill={color} />
-    </IllustrationSvg>
-  )
-}
-
-function Arreglo({ color, variant }: RendererProps) {
-  return (
-    <IllustrationSvg viewBox="0 0 120 120" variant={variant} color={color}>
-      <Background color={color} />
-      <path d="M46 88 L46 62 Q60 48 74 62 L74 88 Z" fill="#A8C8E8" opacity={0.85} />
-      <ellipse cx="52" cy="50" rx={9} ry={14} fill="#FFFFFF" opacity={0.95} />
-      <ellipse cx="68" cy="48" rx={9} ry={14} fill={color} />
-      <circle cx="60" cy="42" r={10} fill="#E8B4B8" />
     </IllustrationSvg>
   )
 }
@@ -390,25 +367,14 @@ function FlorGenerica({ color, variant }: RendererProps) {
   )
 }
 
-function Macetita({ color, variant }: RendererProps) {
-  return (
-    <IllustrationSvg viewBox="0 0 120 120" variant={variant} color={color}>
-      <Background color={color} />
-      <path d="M42 78 L42 64 Q60 54 78 64 L78 78 Z" fill="#7CB342" opacity={0.9} />
-      <rect x="38" y="78" width="44" height="14" rx="4" fill="#BCAAA4" />
-      <circle cx="52" cy="58" r="8" fill={color} opacity={0.9} />
-      <circle cx="68" cy="56" r="8" fill="#E8A838" opacity={0.9} />
-      <circle cx="60" cy="48" r="7" fill={color} />
-    </IllustrationSvg>
-  )
-}
-
 const baseRenderers: Partial<Record<IllustrationType, (props: RendererProps) => ReactElement>> = {
   rosa: Rosa,
   girasol: Girasol,
   tulipan: Tulipan,
   margarita: Margarita,
   ramo: Ramo,
+  broche: Broche,
+  'macetita-animal': MacetitaAnimal,
   macetita: Macetita,
   'centro-mesa': CentroMesa,
   arreglo: Arreglo,
@@ -438,6 +404,6 @@ export default function ProductIllustration({
   variant = 'card',
   className,
 }: ProductIllustrationProps) {
-  const Renderer = catalogFlowerRenderers[type] ?? baseRenderers[type] ?? FlorGenerica
-  return <Renderer color={color} variant={variant} className={className} />
+  const fallback = baseRenderers[type] ?? FlorGenerica
+  return <CatalogFlower type={type} fallback={fallback} color={color} variant={variant} className={className} />
 }

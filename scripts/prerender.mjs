@@ -45,15 +45,11 @@ for (const page of pages) {
   console.log(`prerendered ${page.path} -> ${target} (${Math.round(html.length / 1024)} kB)`)
 }
 
-const today = new Date().toISOString().slice(0, 10)
 const urls = pages
   .filter((page) => page.indexable)
   .map(
     (page) => `  <url>
-    <loc>${siteUrl}${page.path}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${page.path === '/' ? '1.0' : '0.8'}</priority>${page.images
+    <loc>${siteUrl}${page.path}</loc>${page.images
       .map(
         (image) => `
     <image:image>

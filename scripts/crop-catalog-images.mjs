@@ -27,7 +27,7 @@ const crops = [
   // Arreglos
   ['arreglo-personalizado-macetita', 'post21/post21-1.webp', 0.5, 0.5, 1],
   ['arreglo-personalizado', 'post15/post15-1.webp', 0.5, 0.57, 1],
-  ['arreglo-personalizado-florero', 'post7/post7.webp', 0.53, 0.605, 0.9],
+  ['arreglo-personalizado-florero-clivias', 'post23/post23-1.webp', 0.5, 0.5, 1],
   // Animalitos
   ['cabecitas-animales', 'post16/post16.webp', 0.5, 0.33, 1],
   // Broches

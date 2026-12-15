@@ -10,7 +10,7 @@ export default function NotFound() {
       <PageHero
         eyebrow="Error 404"
         title="Página no encontrada"
-        lead="La página que buscas no existe o cambió de lugar."
+        lead="La página que buscás no existe o cambió de lugar."
       />
       <section className="section bg-beige">
         <div className="container section-header">

@@ -39,7 +39,13 @@ export function IllustrationSvg({
 }
 
 export function Stem({ x = 60, y = 68, height = 30 }: { x?: number; y?: number; height?: number }) {
-  return <rect x={x - 3} y={y} width={6} height={height} rx={3} fill="#6C265B" opacity={0.75} />
+  return (
+    <g transform={`translate(${x} ${y}) scale(1 ${height / 30})`}>
+      <path d="M0 0Q-2 14 0 29" fill="none" stroke="#45634b" strokeWidth="4" strokeLinecap="round" />
+      <path d="M0 23Q-19 24-23 9Q-7 9 0 23M0 16Q2 2 20 2Q16 15 0 16" fill="#67895e" />
+      <path d="M0 23Q-13 15-18 13M0 16 15 6" stroke="#a7bd8b" fill="none" />
+    </g>
+  )
 }
 
 export function Background({ color, cx = 60, cy = 60 }: { color: string; cx?: number; cy?: number }) {
@@ -468,7 +474,7 @@ function Orquidea({ color, variant }: RendererProps) {
   )
 }
 
-export const catalogFlowerRenderers: Partial<
+const catalogFlowerRenderers: Partial<
   Record<IllustrationType, (props: RendererProps) => ReactElement>
 > = {
   lavanda: Lavanda,
@@ -489,4 +495,12 @@ export const catalogFlowerRenderers: Partial<
   cempasuchil: Cempasuchil,
   hortensia: Hortensia,
   orquidea: Orquidea,
+}
+
+export function CatalogFlower({ type, fallback, ...props }: RendererProps & {
+  type: IllustrationType
+  fallback: (props: RendererProps) => ReactElement
+}) {
+  const Renderer = catalogFlowerRenderers[type] ?? fallback
+  return <Renderer {...props} />
 }
